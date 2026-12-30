@@ -1,0 +1,33 @@
+{
+  "scale": 100000000000000000,
+  "lower": 197843810502303,
+  "upper": 197843810502304,
+  "upper_if_any_cut": 197450153181512,
+  "precision_gain_over_best_unprotected": [
+    1.042778000914114,
+    1.0427780029132065
+  ],
+  "P_lower": 0.6051523648971894,
+  "max_b": 0.8756939329359985,
+  "arcs": 20100,
+  "simple": {
+    "lower": 0.0019783825688573886,
+    "max_b2": 0.7504045182313042,
+    "P": 0.6078876571521415,
+    "V": 0.06289156601450725
+  },
+  "localization": [
+    {
+      "protected": false,
+      "radius": 1e-10,
+      "minimum_relative_cone_margin": 2.7078542878984708e-17,
+      "normalized_minimum_margin_to_other_schedules": 2.907413273773727e-10
+    },
+    {
+      "protected": true,
+      "radius": 1e-06,
+      "minimum_relative_cone_margin": 3.154082646402354e-09,
+      "normalized_minimum_margin_to_other_schedules": 3.4135426246499907e-06
+    }
+  ]
+}

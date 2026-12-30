@@ -1,0 +1,26 @@
+import ReceiverDecisionCutoffVerify
+
+/-!
+# Uniform error needed to absorb the signal in the drift model
+-/
+
+noncomputable section
+namespace QuantumLearning.Receiver.Decision.Drift.Cutoff
+
+open Set Filter Topology
+open scoped RealInnerProductSpace Real
+set_option maxRecDepth 8000
+set_option maxHeartbeats 1800000
+
+
+def fitDrift : FitData := ⟨drift,⟨⟨-178152120047197939381722660054492399101634505576290979655987136036692000000,27395987015166972989872281557251339677140510890536902243539775953642000000⟩,⟨9716425086274843128258624433789831704352176813803450397878713682000000,3225480389075874406865463015482210946194541887671877839600427968000000⟩,⟨0,0⟩,⟨0,0⟩⟩,666649999999997260070900000002815274684252160027,21913691369844815021768394649093886284223514087126328712360459430223649⟩
+
+def idsDrift : List (ℕ × ℕ) := [(0,2487499999999994888192),(201,4999999999999989725009),(400,2512499999999994836817)]
+
+theorem boundDrift : Thresholds drift 12157093131954391 12157093131954392 := by
+  exact verified fitDrift idsDrift (by decide +kernel)
+
+end QuantumLearning.Receiver.Decision.Drift.Cutoff
+
+#print axioms QuantumLearning.Receiver.Decision.Drift.Cutoff.boundDrift
+

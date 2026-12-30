@@ -1,0 +1,7 @@
+{
+  "integrals": 140,
+  "max_abs_error": 5.684341886080802e-14,
+  "feedback_trials": 477,
+  "max_chain_error": 8.881784197001252e-16,
+  "boundary_zero_cases": 15
+}

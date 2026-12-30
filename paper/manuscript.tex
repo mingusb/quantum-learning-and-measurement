@@ -1,0 +1,831 @@
+% Prepared using the Springer Nature authoring template v3.1, December 2024.
+% Preprint. No received or acceptance dates assigned.
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\hypersetup{pdftitle={Universal resource laws for quantum learning and measurement},pdfauthor={Brian Mingus},pdfsubject={Quantum measurement and learning}}
+\setlength{\emergencystretch}{1em}
+\setcitestyle{super,open={},close={}}
+\raggedbottom
+\begin{document}
+\title{Universal resource laws for \break quantum learning and measurement}
+\author*{\fnm{Brian} \sur{Mingus}}\email{brian@cognatory.com}
+\affil{\orgname{Cognatory LLC}}
+\abstract{I preselect a sequence of independent finite quantum processes. With unlimited workspace during calls, one qubit between calls and classical records guarantee $1/5$ of optimal binary advantage or $1/9$ of optimal local scalar Fisher information. Both optima allow unlimited memory, classically adaptive process selection and indefinite causal order at equal budgets. For $p$ parameters I randomize the sequence. One qubit retains $1/(9p)$ of every unrestricted directional optimum. I quantify how memory timing limits precision in unitary sensing. I characterize uniform learnability and minimax calibration costs for stationary Gaussian fields. For two specified unitaries one parallel input per budget simulates every quantum output. A general two-call tester distinguishes four qutrit rotations perfectly. With independent unflagged channel replacements ($5\times10^{-6}$ per call), allow 100 errors in $1{,}000{,}000$ independent uniform draws of these rotations. Optimal sequential pass probability rises from below 0.01\% to above 99.998\% between $2{,}000{,}000$ and $2{,}010{,}000$ adaptively allocated calls. For a known waveform with bounded linear coupling, each feasible closed convex requirement on finite outcome laws admits one qubit readout throughout the background waveform subspace. With unknown polarization offsets, losing the Earth–Moon tide’s overall sign squares optimal detection contrast for two ideally controlled dust grains at Sagittarius A$^\ast$ ($2.9\times10^{-34}$ to $8.4\times10^{-68}$).}
+\maketitle
+
+How accurately could I measure the motion of the Earth with two grains of dust at Sagittarius A$^\ast$? I can choose what to measure at the end of the exposure. What do I have to remember during the exposure?
+
+I give two laboratories the same sensors, the same budget and two equally likely descriptions of the sensors. Under either description the calls are independent. Both laboratories keep their classical records. The first laboratory has unlimited quantum memory. The second laboratory has unlimited workspace during a call and keeps one qubit between calls.
+
+If the first laboratory is right 80\% of the time, the second laboratory can be right at least 56\% of the time. A guess would be right half the time. Of the first laboratory's 30 percentage points over guessing, the one-qubit laboratory keeps at least six. I can tell the second laboratory which sensors to use before either laboratory starts.
+
+\section*{Can I choose the input first?}\phantomsection\addcontentsline{toc}{section}{Can I choose the input first?}
+
+I allow the first laboratory to choose sensors adaptively from classical records and to use indefinite causal order within a set of calls\cite{parbmq}.
+
+For unitary sensors I can prepare one parallel input before I know which experiment the first laboratory will perform. Once I know the experiment, I can apply the same quantum operation under either description to turn the parallel output into the entire output of the experiment. For each call take the largest angle between the outputs under the two descriptions on a common pure input with a reference. Maximize the sum of angles over allowed sequences and cap the sum at $\pi/2$ (Supplementary Theorem~S10).
+
+Bavaresco, Murao and Quintino\cite{bavaensemble} conjectured that sequential circuits suffice for two unitaries and any number of calls, and for two calls and any number of unitaries. For two unitaries, indefinite causal order cannot improve the probability of a correct answer at any call budget. What if I fix the number of calls at two instead? I give four qutrit rotations which a general tester distinguishes perfectly in two calls. I require the tester's probabilities to sum to one for any two independent channels. The probabilities of a sequential circuit must also sum to one when the device remembers the first call. A coherent switch between the two orders obeys the sequential bound for the four rotations\cite{bavaensemble}. The best sequential circuit makes about one error in 6,454 trials at equal priors.
+
+Give me two calls to each of a million devices. Choose one of the four rotations for each device, independently and uniformly. Independently on each call, with probability five in a million, substitute an arbitrary channel for the rotation. Neither the general tester nor the sequential circuit receives a fault report.
+
+I ask for the list of a million rotations. Why allow a hundred mistakes? Consider one device. The general tester can be wrong only if a call fails, so the error probability is at most ten in a million. For a sequential circuit, the probability that both calls work and the circuit still errs exceeds 150 in a million. A list passes if I make at most 100 mistakes. I count the probability that the whole list passes, even when the mistakes are correlated.
+
+The general tester makes more than 100 mistakes with probability below $2\times10^{-62}$. With two calls per device, every sequential circuit passes with probability below $1/65{,}000$. Can quantum memory concentrate the mistakes on a few runs? I let the sequential circuit interleave all the calls and correlate the guesses. To bound the probability of passing, I use a second test. After the circuit answers, I inspect each entry independently with probability $0.35$. The probability of missing all $K$ errors is $0.65^K$. For at most 100 errors the chance of passing inspection is at least $0.65^{100}$. The single-device bounds on the probability of passing inspection multiply across devices. The reason is that I can replace each device in the calculation by a process that can remember its first call. The circuit must still give probabilities that sum to one after replacing the devices by processes with memory (Supplementary Theorems~S11 and S12).
+
+Can I move calls from easy rotations to difficult rotations? I give the sequential circuit two million calls in all. The circuit can choose the next device after each measurement. For the upper bound I even tell the circuit which calls failed and the correct rotation at each failure. For each record I bound the chance of passing the inspection if the circuit answers now. I show that one more call can increase the bound by at most one percent on average, whichever device comes next. The chance of making at most a hundred mistakes stays below $1/12{,}000$. With a thousand extra calls the probability of passing the million-device test stays below $1/75$.
+
+What can I do with the next $9{,}000$ calls? With $2{,}010{,}000$ calls my sequential circuit makes at most 100 mistakes with probability above $99.998\%$ for each fixed list of rotations. For independent uniform draws the optimal sequential pass probability at two million calls is below $0.01\%$. Increasing the budget by half a percent multiplies the optimal pass probability by more than 12,333. I use two qutrits. After two calls to a device I measure the qutrits. I get either a rotation to report or a request for a third call. On a request I keep the qutrits and call the device again. I can then distinguish the four rotations perfectly if all three calls work. I get no warning when a call fails. The chance of asking for a third call is below $0.95\%$ per device, so I reserve $10{,}000$ calls for a million devices. As the list grows, $0.3\%$ more calls than two per device suffice for the probability of reading at least 99.99\% of the list correctly to approach one (Supplementary Theorem~S12).
+
+In the original comparison of the two laboratories, the sensors can differ in noise, dimension and the number of exchanges in a call\cite{combs,strategy}. One qubit between calls retains at least a fifth of the optimal distinguishing advantage. To estimate a real parameter I choose the sequence afresh at the specified value. The second laboratory retains at least a ninth of the optimal Fisher information. Both bounds hold at the given finite budget (Supplementary Theorem~S7). If the sensors are available in parallel, I can also attain both bounds in parallel. The parallel interference measurement uses one entangled control qubit per selected call.
+
+How do I choose the sensors? Give each sensor a nonnegative weight and find the permitted list with the largest total weight. For lists of up to a million calls, 512 such classical optimizations suffice for discrimination and 15 for estimation. The number of lists can be exponential. If I can guarantee only 90\% of the maximum weight, I can still keep 18\% of the optimal distinguishing advantage. I count optimizations over lists and assume exact arithmetic (Supplementary Theorem~S8).
+
+In the interference experiment each call multiplies the qubit coherence by a complex number. I want the product of the multipliers to change rapidly without becoming small. Before the first call I choose between interference and separate measurements that can detect rare outcomes.
+
+How do I bound the information in an experiment whose calls have no prescribed order? I put the same complex variable in every sensor amplitude and form a vector polynomial for the whole experiment. Four times the squared length of the polynomial's derivative at zero bounds the Fisher information. Normalization on independent processes bounds the polynomial on a contour. The contour bound lets me compare the derivative with the better of interference and separate measurements at the given budget (Supplementary Theorem~S7).
+
+Suppose I have to measure two quantities. I first specify a lottery over ordered lists of sensors. The first laboratory can now choose any direction in the two parameters and the best measurement in that direction. I draw a list, record the draw and keep one qubit between calls. My Fisher information in every direction is at least $1/18$ of the first laboratory's optimum in that direction. For $p$ quantities the guaranteed fraction is $1/(9p)$ (Supplementary Theorem~S7).
+
+The order of the choices matters. Suppose the first laboratory designs a measurement and gives me the Fisher matrix before I choose my lottery. If the matrix has rank $r$, I can retain at least $1/(9r)$ of the information in every direction. In unitary sensing the best fraction a qubit can retain can be as small as $1/r$ in the limit of many calls.
+
+How many times must I repeat a binary experiment? I keep the two equally likely assignments fixed. Each round gives me fresh devices and the full call budget. Suppose every one-round experiment has error at least a quarter. With classical feedback the first laboratory attains an error of at most one in a million in $m$ rounds. I can meet the same error bound in $973m$ independent repetitions of one fixed experiment with one qubit between calls (Supplementary Theorem~S9).
+
+\section*{How much phase should I keep?}\phantomsection\addcontentsline{toc}{section}{How much phase should I keep?}
+
+Consider a qubit channel that preserves populations and multiplies a coherence by $v\exp(i\theta)$. Two such channels can be measured in parallel without losing any possible record. How many of the six orders do I need for three channels? Two suffice. A coherent choice of $123$ and $132$ reproduces every joint record for all choices of the three visibilities and phases. Even identical commuting channels can require two orders\cite{liuorders,mothe,parwei}. At $v=3/4$ the optimal phase information is 2.1134 in parallel, 2.1779 with fixed-order feedback and 2.1875 with the two orders (Supplementary Theorem~S13).
+
+Now keep just one coherence in a protected qubit and read the qubit only at the end. Use a fresh sensor at each step. How much of the phase should I write into the qubit? With $1-v^2=1/64$, full exposure for 512 calls gives 0.161 units of information per call. Reducing the phase written at each call gives 23.2 units per call (Fig.~\ref{n:vis}).
+
+Even with different visibilities and phase derivatives at each call the best final measurement on a single protected coherence retains at least
+\begin{equation}
+           c_m=(1-1/m)^{m-1}
+\label{n:sharp}
+\end{equation}
+of the unrestricted information for $m\ge2$. For identical calls, independent measurements approach the full optimum as $v$ tends to zero at fixed $m$. In the same limit the fraction retained in a single coherence approaches $c_m$. For the single-coherence experiment the guarantee is sharp at every budget and the largest uniform fraction is $1/e$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{visibility.pdf}
+\caption{\textbf{A weaker interrogation preserves a larger signal at readout.} \textbf{a}, Local information per call for a phase in radians. The upper bound permits arbitrary joint measurements. The optimized and basis encodings agree up to 64 calls. \textbf{b}, Absolute coherence relative to its initial value. At 512 calls the optimized encoding retains 0.606 and the basis encoding 0.0177. Each point uses one final measurement. Both horizontal axes are logarithmic.}\label{n:vis}
+\end{figure}
+
+\section*{Deciding when to measure}\phantomsection\addcontentsline{toc}{section}{Deciding when to measure}
+
+I have one qubit and three uses of an unknown rotation. Should I measure after one use or two?
+
+Measure Fisher information about the angle in units of the single-call optimum. Either fixed choice gives at most $2^2+1^2=5$. If I decide when to reset after the first use I can get $5\frac12$. I use the rotation three times, keep the same qubit and reset it once.
+
+At the nominal angle choose a basis in which the initial state is $|0\rangle$ and a small rotation by $\theta$ produces amplitude $\theta/2$ on $|1\rangle$ to first order. After one call attenuate the amplitude of $|0\rangle$ by $\sqrt x$ with $0<x\leq 1$, leaving $|1\rangle$ alone. If I get the complementary outcome, I reset the qubit and use the two remaining calls together. If the filter transmits, I use one more call on the same qubit, read the qubit, reset and use the last call.
+
+The filter is familiar from probabilistic metrology\cite{jenne,combespost,yangpost}. Here I keep every result. In the continuing branch the amplitude derivative from the first call survives intact. The second call adds $\sqrt x/2$ to the derivative. Measuring in the sum and difference basis gives $(1+\sqrt x)^2$ units of information including the probability of reaching the measurement. Add $4(1-x)+x$ for the calls after the reset. The total Fisher information is largest at $x=1/4$ (Fig.~\ref{n:stop}).
+
+Now let a laboratory use $m$ calls in coherent blocks. A reset ends the interaction of a block with the device. An isolated archive can store the quantum outputs, even for a joint measurement later. Only a classical instruction can pass from an earlier block to a fresh block. I impose an arbitrary set of allowed lists of block lengths, each totalling $m$. Let $F$ be the largest Fisher information for the rotation. If each duration is declared on starting the block, $F$ is the greatest sum of squared lengths. With a stopping measurement a block of random duration $\tau$ can contribute
+\begin{equation}
+       \left(\sum_{j\ge1}\sqrt{\Pr(\tau\ge j)}\right)^2
+\label{n:tail}
+\end{equation}
+at the stated nominal duration distribution. The probabilities of reaching the calls enter as amplitudes. Optimizing the sum of the block contribution and the mean information still available gives $F$ exactly (Methods). A single qubit with classical records across resets attains the optimum.
+
+With a maximum duration alone the gain in information from stopping over declaring the lengths is at most $(3+\sqrt2)/4$. With a prescribed collection of lengths used once each in any order, the greatest gain is instead $\frac14\log m+O(1)$. The same leading logarithmic factor applies for the reduction in minimax squared angular error when the initial angle is unknown on the whole circle.
+
+What if I want to decide which of two nearby angles I was given? Even in the limit of vanishing separation the best probability of continuing after the first of three calls changes to $0.43924$. At larger budgets stopping can give nearly certain decisions where every declared experiment approaches random guessing. An isolated quantum archive can now help. I give a choice of six orders of ten block lengths for which storing one qubit across a reset strictly improves the probability of a correct decision (Supplementary Proposition~S31).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{stopping.pdf}
+\caption{\textbf{What changes when the reset is decided after a call?} \textbf{a}, Both paths use blocks of length one and two. The continuation probability $p$ is $x$ in the text. \textbf{b}, Gain over the declared experiment, optimizing the first measurement separately for Fisher information and the coefficient of probability contrast at small phase separation. Fisher information and the contrast coefficient peak at different filter settings. At $p=0$ the information curve gives the limit as $p$ decreases to zero. \textbf{c}, Limiting probability of a correct decision with equal priors for the collections of durations in Supplementary Appendix~I.6. As the number of calls $m$ grows, choose the phase separation $\delta$ so that $\delta\sqrt{F}/2\to z$, with $F$ the optimal information with stopping (Supplementary Appendix~L.3). The declared contrast multiplied by $\sqrt{\log m}$ tends to $2z$. With stopping, the success probability tends to $(1+\sqrt{1-\exp(-z^2)})/2$.}
+\label{n:stop}
+\end{figure}
+
+\section*{One calibration before the user chooses a measurement}\phantomsection\addcontentsline{toc}{section}{One calibration before the user chooses a measurement}
+
+Suppose I have to supply a classical description of an unknown device. The user can examine the description before choosing an experiment. I require one physical model that predicts every event probability to within $\epsilon$ simultaneously for all allowed experiments. Let the calibration laboratory retain quantum systems for at most $R$ calls before a reset. How many calls $N$ does the calibration laboratory need at fixed high confidence?
+
+Fix the input and output dimensions and order of the ports. Suppose a qubit can pass from an input to an output in the same or a later turn. Let $m$ be the number of calls the user will make. Compute $F$ for the rotation using the user's allowed durations and stopping rules. For every family of allowed schedules the minimax calibration cost at small $\epsilon$ is
+\begin{equation}
+        N=\Theta_{\rm ports}\!\left(
+                      \frac{m+F/R}{\epsilon^2}\right) .
+\label{n:future}
+\end{equation}
+Can I fit the model before I know the user's budget? With $N$ calibration calls I obtain one fit. With high fixed probability the error of the fit is at most $C\sqrt{(m+F/R)/N}$ simultaneously for every $m$ and every allowed family of schedules. The constant $C$ can depend on the ports. I keep only one qubit between calls within each calibration block.
+
+Two quite different devices force the two terms. A device producing an event with probability near $1/(4m)$ can be tested simply by asking whether the event ever occurs. Learning the rare event probability accounts for the term $m$. The largest local amplification of a coherent phase error in the user's laboratory scales as $\sqrt F$. Each calibration call supplies at most order $R$ information on average about that phase. Rare events and coherent errors together account for the full cost, even for a device with an internal memory and many interactions per use. If the device only prepares a state, the rare event term suffices.
+
+For one future call the dependence on the dimensions is itself sharp. Let $D$ be the product of all port dimensions after dropping trailing inputs with no subsequent output. For nontrivial devices the cost is
+\begin{equation}
+      \Theta\big(\epsilon^{-2}\max\{D^2,D^3/\sqrt R\}\big).
+\label{n:ports}
+\end{equation}
+The transition is known for states\cite{cll,klmr,nayakzhou}. Single-channel results include both coherent and incoherent access\cite{bittelpub,dilationrate,memoryadv}. For one future call I allow recorded choices to interleave different turns of different devices during calibration. Attaining the upper bound can require a large collective measurement. Equation~(\ref{n:future}) resolves the dependence on reuse, with a different dependence on dimension.
+
+\section*{What do I lose by reading after each call?}\phantomsection\addcontentsline{toc}{section}{What do I lose by reading after each call?}
+
+Each of three calls to a gate shifts the relative phase of a qubit by the same amount. The shift is within $45^\circ$ of zero or within $45^\circ$ of $180^\circ$. Which arc contains the shift?
+
+Suppose I keep only a classical record between calls. I can measure after each call and use the entire record to choose the next experiment. I can even bring in a fresh auxiliary system each time. For any such strategy with finitely many outcomes there are two equally likely phases, one in each arc, for which my error is at least $3.229\%$.
+
+By keeping a qubit I can reduce the worst-case error by more than $32.5\%$. I call the gate twice on the same qubit, rotate the qubit once, call the gate a third time and read the qubit. My worst-case error is $2.1775\%$ to four decimal places. No larger memory can improve this three-call guarantee (Supplementary Theorem~S55).
+
+Each arc represents a set of gates. I have to identify the arc without knowing the precise phase shift. For this decision a classical record alone costs accuracy.
+
+\section*{When does one qubit lose nothing?}\phantomsection\addcontentsline{toc}{section}{When does one qubit lose nothing?}
+
+Suppose I want to measure one quantity in the presence of a thousand unknown backgrounds. Give me any joint estimate whose mean has derivative one with respect to the quantity I want and zero with respect to each background. With one qubit and a recorded random choice of setting I match the mean and \emph{all} the first derivatives of the mean at the operating point. Under the same reset rules my variance is at most ten times the variance of the joint estimate. If the devices are unitary sensors I can attain the best local precision exactly, even with a different sensor at each call and even with a stopping rule.
+
+For repeated uses of the same unitary I can characterize the entire measurement record to first order. Substitute the known nominal gate in all but one randomly chosen position of the joint experiment. Now put all $m$ calls in the open position, undoing the nominal operation between calls\cite{uyuan,ureversal}. The derivative at the open position is multiplied by $m$. Averaging gives precisely the product rule for the original experiment. The random choice of position works even if the desired output is a channel on an entangled input.
+
+A register with $r+1$ levels suffices to reproduce a classical record whose Fisher matrix has rank $r$. The register size is necessary in the worst case for $m\ge2$. If the register size changes with time I obtain an exact recursion for the worst increase in covariance (Methods). Give me the full register in half of the intervals and a qubit in the rest. Putting all the large registers first gives $(1+\sqrt r)^2/4$ times the guaranteed precision of alternating the sizes as the number of calls grows (Fig.~\ref{n:positions}). A later increase in memory cannot separate amplitudes already combined on the qubit.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{placement.pdf}
+\caption{\textbf{The precision depends on when a memory is available.} \textbf{a}, The fraction of unrestricted precision retained in the worst case for 16 quantities over all 12,870 ways of placing eight 17-level registers and eight qubits between 17 uses of a unitary sensor. \textbf{b}, Worst-case precision relative to unrestricted memory for longer experiments with equally many qubit and 17-level intervals. The horizontal scale is logarithmic in the number of pairs of intervals. Points correspond to the 17-use experiment. The alternating sequence begins with the larger register.}\label{n:positions}
+\end{figure}
+
+\section*{How long must the qubit last?}\phantomsection\addcontentsline{toc}{section}{How long must the qubit last?}
+
+I can also use one qubit to find an error whose direction and size are unknown. Suppose a channel on $d\ge2$ levels either implements a specified unitary or differs from the unitary by at least $\epsilon$ in half diamond distance. Require certain acceptance of the target and rejection of every alternative with probability at least $1-\eta$. I have only forward calls to the channel.
+
+The fixed-error query order with unrestricted memory is known\cite{certcwz,certffgo}. With at most $b$ levels retained between calls and a maximum block length $L$, I find that the optimal number of calls for $0<\eta\le1/2$ and $0<\epsilon\le1$ is, up to numerical constants,
+\begin{equation}
+ \max\left\{\frac{d}{\epsilon},
+   \frac{d}{\epsilon^2[1+(L-1)\min(b-1,d)/d]}\right\}
+             \log\frac1\eta .
+\label{n:cert}
+\end{equation}
+The lower bound applies even to the expected number of calls made when the device works perfectly. A single qubit kept coherent for order $d/\epsilon$ calls per block gives the same scaling of the call count as unrestricted memory. With $d+1$ levels I need only order $1/\epsilon$ calls per block. Over a wide range I can trade the number of retained levels against the block length.
+
+\section*{A spin with no prescribed measurement times}\phantomsection\addcontentsline{toc}{section}{A spin with no prescribed measurement times}
+
+What if I have a continuous interval in which to interrogate the device? Even a single spin can interact with an environment with no finite list of parameters. The user can look between any two times at which I calibrated the spin.
+
+For bounded interactions I can reduce the comparison of two environments to experiments using the exposed spin alone. I can read and reinitialize the spin during a trial and report one bit at the end. Let $\delta$ be the supremum of the differences in the probability of reporting one between the two environments in experiments on the spin alone. Even with entangled inputs, auxiliary systems and feedback the difference in event probabilities is at most
+\begin{equation}
+       \exp\{-c\sqrt{L\log L}\},\qquad L=\log(e/\delta),
+\label{n:inverse}
+\end{equation}
+for small $\delta$, with $c>0$ depending only on the interaction and duration bounds. I obtain a criterion for a finite calibration to suffice at every accuracy. Replacing the interaction operators by their time averages on increasingly fine dyadic grids must give vanishing error uniformly over the class and over all experiments.
+
+For a separate model of stationary Gaussian fields the field operators can be unbounded. A bounded total spectral mass is insufficient for uniform learning. For each fixed window width take the supremum of the spectral mass in the window over all fields in the class. Uniform learning is possible exactly when the supremum tends to zero as the window moves out to high frequency.
+
+For the full class with bounded total mass and bounded absolute spectral moment of order $s>0$, the minimax number of independent preparations at fixed confidence $1/2<p<1$ is
+\begin{equation}
+     \Theta\big(\max\{\epsilon^{-2},\epsilon^{-1-1/s}\}\big).
+\label{n:field}
+\end{equation}
+Two qubits and a binary readout suffice. Even for one line on a known frequency grid, if $0<s<1$ the calibration cost with unknown frequency grows faster than the cost at a specified frequency. I can attain the calibration rate by counting an outcome that becomes rare as the spectral power decreases.
+
+\section*{Can the receiver detect the Earth?}\phantomsection\addcontentsline{toc}{section}{Can the receiver detect the Earth?}
+
+Take any 100,000 s interval at Sagittarius A$^\ast$. Did the motion of the Earth change the relative positions of two particles of dust? The incident wave depends on the motion of the Earth about 26,700 years before the exposure. For a circular orbit I can answer for every orbital phase.
+
+Release two free particles $1.5\,\mu{\rm m}$ apart in the plane perpendicular to the incoming wave, at zero relative velocity. I assume unit transfer. Compare their motion with and without the radiative tide of the Sun and Earth--Moon barycentre. The two predicted separation vectors differ at every time after release during the exposure. The magnitude of the final difference is between $3.00\times10^{-41}$ and $2.28\times10^{-40}$ m for every orientation in that plane (Supplementary Proposition~S47).
+
+Suppose I know the incident waveform and want to detect the wave against an unknown background in a linear space of waveforms. With ideal control of two opposite quadrupoles I can specify the receiver before I know how much a false alarm costs. One pair of qubit states attains the full tradeoff between false alarms and misses. I can choose the readout once I know the costs, without knowing the background waveform (Methods).
+
+What if I know neither the orbital phase of the circular source nor the two constant polarization offsets? Give each particle the mass of a grain whose diameter equals the initial separation in the free experiment. Superpose two configurations with separation at most one diameter. A right-angle rotation takes one configuration into the other and reverses the tidal energy. Interchange the configurations halfway through the exposure to cancel a constant in each polarization. For the initial axis choose the line of nodes with probability 0.036122 and a direction $45^\circ$ from the line of nodes with probability 0.963878.
+
+Use equal priors and a Hamiltonian affine in the incident tide. The randomized receiver retains over 96.25\% of the best guaranteed advantage over guessing, even against unlimited quantum memory. How far above a guess can the best receiver get? The optimal advantage lies between $5.0001\times10^{-69}$ and $5.195\times10^{-69}$ at every receiving date.
+
+For the tabulated Earth--Moon waveform in Methods, the free displacement is $2.03\times10^{-40}$ m. How well can I detect the tabulated tide if I control the grains? At equal priors the best advantage over guessing is $2.55\times10^{-32}$ for a known background. An unknown constant in each polarization reduces the advantage to $1.45\times10^{-34}$.
+
+What if I know the shape of the Earth--Moon waveform but must allow a single unknown sign for the entire exposure? Contrast is detection probability minus false alarm probability. Let $C$ be the best contrast I can guarantee over the background subspace when the sign is known. With affine coupling the best contrast guaranteed for either sign is $C^2$ (Supplementary Theorems~S41 and S42). With a constant unknown offset in each polarization in both calculations, the contrast falls from $2.9\times10^{-34}$ to $8.4\times10^{-68}$. My advantage $A=C/2$ becomes $2A^2$, or $4.19\times10^{-68}$. I use the same controls for known and unknown sign and change only the readout.
+
+How accurately must I know the Earth--Moon waveform? At a pointwise error of $0.01\%$ of the waveform's mean magnitude I can still beat guessing with an unknown linear drift in each polarization and an unknown complex multiplier on the rest of the planetary signal. With quadratic drift the error set contains a waveform the background can absorb completely (Supplementary Theorem~S44).
+
+\section*{When should I measure?}\phantomsection\addcontentsline{toc}{section}{When should I measure?}
+
+Fitting a constant offset in each polarization of the tabulated tide reduces the maximum phase slope from $1.02\times10^{-31}$ to $5.79\times10^{-34}$ radians per unit Earth amplitude. Take 99\% visibility per 500 s (Fig.~\ref{n:earth}).
+
+If the stored qubit dephases even when insensitive to the signal, the best fixed block lengths for the binary measurements in Methods are 23,000, 19,000, 16,500, 18,500 and 23,000 s. I get 6.48 times the precision of a single final measurement. Optimizing the five durations improves precision by only 0.94\% over five equal intervals. Unit local standard deviation requires $2.56\times10^{67}$ independent exposures.
+
+For pointwise waveform errors up to $0.01\%$ of the mean magnitude I keep the five readout times and controls and adjust the weight of each binary readout for the measured loss in its block. The worst ratio of the five-readout precision to the precision of a refitted final readout rounds to 4.669 (Methods). What if I calculate the orbital contribution from the motion of the Earth--Moon barycentre relative to the rest of the Solar System? I keep the original five measurements and divide the estimate by the slope of its mean with respect to the new Earth amplitude. At 99\% visibility per panel, reoptimizing the times, orientations and weights gains only 0.89 parts per million in precision over this recalibration.
+
+If the sensor dephases and the memory is protected, one final measurement is optimal for the interferometer. I nearly turn off the interaction midway, keep 60.5\% of the coherence and get 4.28\% more precision than with the best five measurements under compulsory memory loss.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{timing.pdf}
+\caption{\textbf{Moving the noise from the memory to the sensor changes the optimal readout time.} \textbf{a}, Inverse local standard deviation as a fraction of the lossless phase slope with known background. In every curve the measurement must have zero response to one unknown constant in each polarization. The purple point is a single final readout with compulsory memory loss. \textbf{b}, Effective quadrupole components in the five-block experiment, including the estimator weights and visibility. Both weighted time integrals vanish. \textbf{c}, Interrogation strength with a protected control and a fresh noisy phase sensor every 500 s. \textbf{d}, Visibility at the optimized strengths and at full exposure.}
+\label{n:earth}
+\end{figure}
+
+How often are two particles in contact at the end of the exposure? Draw the initial transverse separation vector uniformly in a disk centred at zero with radius twice the contact radius. The particles start at rest relative to one another. Count contact if the separation at $10^5$ s is at most the contact radius. For the circular orbit the increase in contact probability lies between $6.208\times10^{-71}$ and $3.8431\times10^{-69}$ at every epoch. For the tabulated tide the fractions gaining and losing contact both round to $2.16\times10^{-35}$. The net gain in contact probability, calculated directly from the area, is $3.07\times10^{-69}$ (Supplementary Proposition~S51).
+
+In a separate calculation I choose two particles that would turn back without a collision. Let the particles collide and break up with opposite velocities normal to the orbital plane. Both fragments cross the Kerr horizon for speeds up to $78.89\,{\rm km\,s^{-1}}$ in the merged rest frame (Supplementary Proposition~S53 and Fig.~S1). Does more contact imply more capture? Return to uniform sampling in the impact disk. I average the fraction of material captured over all initial pairs, including misses. For the tabulated tide, rotating a smooth collision law by a right angle reverses the sign of the change in mean capture while preserving the mean capture without the tide (Supplementary Proposition~S54).
+
+For a laboratory test, amplify the two programmed phase components. Interleave trials with memory loss and trials with sensor loss at equal full-strength visibility. Randomize small changes in amplitude and both offsets about a locked operating point. Measure the responses to amplitude and to each offset, and the variance of the estimate. Visibility alone does not fix the best time to read the qubit.
+
+\section*{Methods}\phantomsection\addcontentsline{toc}{section}{Methods}
+\subsection*{Comparing experiments}\phantomsection\addcontentsline{toc}{subsection}{Comparing experiments}
+
+I use finite deterministic quantum strategies\cite{strategy,combs}. Each slot holds a fresh process. I scale the Choi matrix $X$ by the product of the output dimensions so that the maximally mixed process has identity matrix. I absorb the transpose into the measurement. A tester consists of positive effects with sum $F$ such that $\operatorname{Tr}(FX)=1$ for every deterministic process on those ports.
+
+Let $w$ index allowed sequences of distinct slots, each available as a fixed experiment. Each use of a device has a separate slot. I compare with arbitrary positive effects $H_{w,y}$ satisfying
+\begin{equation}
+ \sum_{w,y}\operatorname{Tr}\!\left(H_{w,y}
+             \bigotimes_{i\in w}X_i\right)=1
+\end{equation}
+for every independent assignment of deterministic processes $X_i$. I impose normalization on the full sum over sequences and outcomes. I use one assignment for all the lists. I allow interference between orders of the same calls. The choice of which calls to make is classical. For stopping within a block the sequences are prefixes ending at permitted durations. A retained quantum output is described by completely positive maps with the same total trace condition. I count calls, leaving the cost of known operations and classical computation unrestricted.
+
+Why sum over lists? Suppose the first sensor gives me a bit. On zero I use a second sensor and on one I use a third. The second and third sensors always return zero. I recover the bit from the address of the second call. A calculation based only on the final answer given the list would miss all the information.
+
+\subsection*{The two measurements}\phantomsection\addcontentsline{toc}{subsection}{The two measurements}
+
+The possible coherence multipliers are $\operatorname{Tr}(XZ)$ with
+\begin{equation}
+       \begin{pmatrix}F&Z\\ Z^\dagger&G\end{pmatrix}\succeq0 ,
+\end{equation}
+where $F,G$ are tester sums. A Gram factorization gives the two purified laboratory operations and their relative alignment\cite{strategyfid}. For a complex matrix $B$ put $\nu(B)=\max_Z|\operatorname{Tr}(BZ)|$. The sum of absolute outcome weights on replacing each $X_i$ by $B_i$ is at most $\max_w\prod_{i\in w}\nu(B_i)$. Indeed duality completes $B_i$ to a positive block with deterministic diagonal entries scaled by $\nu(B_i)$. Use the same diagonal pair wherever slot $i$ occurs. Let $p_w$ and $q_w$ be the probabilities of sequence $w$ under the two assignments of diagonal processes. Positivity bounds the contribution of $w$ by $\sqrt{p_wq_w}\prod_{i\in w}\nu(B_i)$. Cauchy--Schwarz bounds the sum of the square roots by one. The bound includes information in the choice of sequence.
+
+At the midpoint $C_i$ of two hypotheses separated by $\Delta_i$ I maximize over allowed sequences and overlaps
+\begin{equation}
+  \frac{|\sum_{i\in w}\operatorname{Tr}(\Delta_i Z_i)|}
+  {7/16+\sum_{i\in w}(1-\operatorname{Re}\operatorname{Tr}(C_i Z_i))}.
+\end{equation}
+Write $\kappa$ for the maximum. Suppose the optimal contrast $T$ is one part in a million. The square of $T$ is one part in a trillion. How do I keep a fixed fraction of the contrast as the two assignments approach each other? For $0<\kappa<2$ insert $C_i+z\Delta_i/\kappa$ at each slot of an optimal binary test. Let $P(z)$ be the acceptance weight minus the rejection weight. I take $g(z)=(P(z)-P(-z))/2$ and apply Schwarz's lemma to $g-g^3/18$ at $z=\kappa/2$, where $|g(z)|=T$. The resulting bound is $T(1-T^2/18)\le(271/400)\kappa$. The bound uses one pair of deterministic processes for each slot throughout the sum over lists (Supplementary Appendix~C).
+
+How can I add the signals when successive calls multiply the qubit coherence? Write the two possible overlaps at call $i$ as $c_i\pm d_i$. For each call I choose an affine function that takes the two overlaps to $\exp(\pm u d_i)/N_i$, respectively. The function at a given call is independent of the hypothesis. The two multipliers for the whole sequence are exactly
+\[
+               \frac{\exp(\pm u\sum_i d_i)}{\prod_i N_i}.
+\]
+I choose the exposure $u$ from the selected list and use the same exposure at every call. Each $N_i$ makes the affine map physically possible. I bound the product of the $N_i$ at the actual separation of the hypotheses (Supplementary Appendix~C).
+
+For local estimation I choose the sequence afresh. I use $\sum_{p_y>0}\dot p_y^2/p_y$ at a two-sided differentiable point, with the measurement fixed. A zero probability contributes zero. I integrate the squared norm of the polynomial of purified amplitudes on a contour to bound the linear coefficient. A common choice of purification derivative in every occurrence of each slot is essential. I compare two experiments. I can accumulate imaginary derivatives at real nominal overlap or measure independent scores (Supplementary Appendix~C). Convex separation of gradients of unit-variance reports transfers directional bounds to the variance of one quantity with prescribed responses to all parameters.
+
+\subsection*{Choosing the duration}\phantomsection\addcontentsline{toc}{subsection}{Choosing the duration}
+
+For direction $u$ let $s_j$ be the spectral width of $iU_j^\dagger\partial_u U_j$ at the nominal gate, indexing the next calls after history $h$ of durations. Let $q$ be a distribution on allowed next lengths and $p_j=\sum_{\ell\ge j}q_\ell$. Starting from zero at complete histories I calculate
+\begin{equation}
+ F_h(u)=\max_q\left\{\left(\sum_j s_j\sqrt{p_j}\right)^2+
+               \sum_\ell q_\ell F_{h\ell}(u)\right\}.
+\end{equation}
+Varying only call $j$ leaves the probability of reaching the call unchanged. Conditional on arrival, the contribution from the gate is bounded by the single-gate width. The vector of derivatives due to the gate alone divided by square roots of the positive nominal probabilities therefore has norm at most $s_j\sqrt{p_j}$. The triangle inequality gives the squared sum in the recursion. Given the instruction at a boundary, the archive and the fresh block start in a product state. Their information adds. Averaging over durations gives the continuation term.
+
+Prepare a balanced superposition of the extreme eigenvectors at each gate and undo the known nominal evolution. In the basis of the nominal qubit and its perpendicular derivative, the continuing operator after call $j$ is $\operatorname{diag}(\sqrt{p_{j+1}/p_j},1)$ until the last possible call. Measure the sign at the end of the block. The filter and sign measurement attain the bound. The best reciprocal variance for mean derivative $g\ne0$ is $\min_{g^{\mathsf T}u=1} F_\varnothing(u)$, allowing a finite mixture of controls\cite{elfving,vnu}. Restricting $q$ to point masses gives declared durations.
+
+For two specified unitaries I track the angle between the two possible output states. A call increases the angle by at most $\arccos\min_\rho|\operatorname{Tr}(\rho U_0^\dagger U_1)|$ up to orthogonality\cite{acinone,duanfeng}. Split the Gram matrix of the two states into positive contributions for ending and continuing. With a quantum archive I keep the ending pair coherent. With classical records alone I optimize the readout of the ending pair. Supplementary Appendix~J proves sufficiency of the Gram matrix recursion even for general positive prefix measurements.
+
+\subsection*{A protected control}\phantomsection\addcontentsline{toc}{subsection}{A protected control}
+
+At call $i$ let $d_i$ be the absolute phase derivative, $0<v_i<1$ the visibility and $C_i=(1-v_i^2)/v_i^2$. Only the control qubit persists. The two control states select laboratory operations without changing populations. I use no intermediate readout. Prepare excited-state populations $(1\pm b_i)/2$ in the two sensor branches, orienting the derivative to be positive. For $0\le b_i\le1$ the optimal information from one final readout of the control is
+\begin{equation}
+     H(d)^2=\max_b\frac{(\sum_i d_i b_i)^2}
+                                   {\prod_i(1+C_i b_i^2)} .
+\label{n:H}
+\end{equation}
+Indeed I can match the channel and the phase derivative at zero by mixing two phase gates at $\pm\arccos v_i$ with varying probabilities. A fixed isometry aligns the two possible outputs in one branch with those in the other up to phases. The nominal multiplier is $(1+C_i b_i^2)^{-1/2}$ and its phase slope is $d_i b_i$. An imaginary-quadrature measurement attains equation~(\ref{n:H}).
+
+Conditioning on all but one of the gate labels gives an upper bound for unrestricted experiments\cite{viskol,phaseasym}. To get the upper bound replace the product in the denominator by $1+\sum_i C_i b_i^2$. For any trial vector set $s=\sum_i C_i b_i^2$ and rescale $b$ by $\sqrt{m/[m+(m-1)s]}$ in the product formula. The arithmetic--geometric mean inequality gives equation~(\ref{n:sharp}). The matching circuit bound and optimality conditions are in Supplementary Theorem~S6.
+
+\subsection*{Counting levels}\phantomsection\addcontentsline{toc}{subsection}{Counting levels}
+
+The single open slot defines an ordinary circuit with a private register\cite{echoCDP}. Gram matrices of the nominal state and its derivatives give positive matrix tests for local outputs\cite{umats,ugorecki}. Two outputs agree locally if they agree in value and all first derivatives at the operating point. For $m\ge2$ calls to an $s$-level unitary with $p$ parameters, returning a quantum channel with input dimension $a$ requires $a\min(p+1,s^2)$ levels in the worst case. The channel input arrives before the first call and can be entangled with a reference.
+
+For a classical vector estimate, let $r>0$ be the rank of its mean derivative. Start with $r$ zeros $x_i$ and a total $Q=0$. At each call add $r+2\sum_i\sqrt{x_i}$ to $Q$ and form $y_i=(1+\sqrt{x_i})^2$. With $b$ levels available at the next cut, at most $k=\min(r,b-1)$ perpendicular derivative directions can survive. If $k=0$ reset $x$ to zero. Otherwise, while the largest unassigned $y_i$ exceeds the mean per remaining place, assign the largest value to one place. Distribute the remaining sum equally over the remaining places and pad the result with zeros to form the next $x$. The sharp worst multiplier of the covariance in positive semidefinite order is $rm^2/Q$ at fixed mean and mean derivative. A unitary rotating one reference level towards $r$ orthogonal levels attains the multiplier (Supplementary Theorem~S23).
+
+\subsection*{Testing an unknown error}\phantomsection\addcontentsline{toc}{subsection}{Testing an unknown error}
+
+I apply the known target inverse after each call. For $b>1$ I retain a reference level and $k=\min(b-1,d)$ signal levels. I choose the signal subspace using Fourier columns with random fourth roots of unity. A coherence column evolves by the compression of a contraction formed from the Kraus amplitudes against the reference. I randomize readout time to avoid phase returns. One call on half a maximally entangled pair detects any alternative with probability at least $\epsilon^2/d$.
+
+For the converse apply a phase $z$ on one unknown basis vector. Forward calls give polynomials in $z$ with no negative powers. Summing the derivatives at $z=1$ of the overlaps with the nominal output over all choices of vector gives the number of calls. I apply the Poisson inequality to the logarithm of the modulus of each overlap. Summing the inequalities bounds the integrated evidence against the target.
+
+For limited memory I choose the unknown line from a finite design. The first two projector moments of the design bound the squared changes of the terminal amplitudes. Averaging over an arc of phases of length $\epsilon$ for $\epsilon\le1/2$ controls the relative entropy even at isolated zeros. The chain rule weights each block by the probability of reaching the block under the target gate. Under the target gate the unknown line remains independent of the history. Taking increasing finite truncations gives the expected cost bound for almost surely terminating tests on the target (Supplementary Theorem~S18).
+
+\subsection*{Learning finite devices}\phantomsection\addcontentsline{toc}{subsection}{Learning finite devices}
+
+For equation~(\ref{n:ports}) I can interleave copies within each block, recording each choice and respecting the port order of each copy. Only classical records pass between blocks. Feeding half of a maximally entangled pair to each input gives $\rho=X/D$ on outputs and references. Small trace distance between normalized Choi matrices can hide a large error on one input.
+
+Put $t=\min(R,D^2)$. Let $V_\ell$ be the span of the columns of $G^{\otimes t}$ for all complex $D\times\ell$ matrices $G$. On $t$ copies I measure the orthogonal increments of the nested column spaces, then a direction in the observed layer\cite{cll,psw,klmr,nayakzhou}. I condition the Gaussian estimator of Nayak and Zhou on the layer and direction. At fixed confidence the mean $\widehat\rho$ over blocks satisfies
+\begin{equation}
+   -(\epsilon/2)(\rho+\mathbf 1/D)\preceq\widehat\rho-\rho
+                           \preceq (\epsilon/2)(\rho+\mathbf 1/D).
+\end{equation}
+For the block average, half the sum of the absolute errors in predicted outcome probabilities is at most $\epsilon/2$ for every test. Projection onto a nearest physical process in operational distance raises the bound to $\epsilon$. For the converse I perturb two equal subspaces of the last output oppositely, preserving the law of earlier turns. I can then bound the trace of the Fisher matrix even if a measurement selects which copy to finish first (Supplementary Appendix~M).
+
+For equation~(\ref{n:future}) I control the error in each classical report relative to the second moment of the report. For coherence I use the coherence loss plus the inverse calibration block length. Progressively longer blocks resolve the phase without ambiguity.
+
+Here is how the phase calculation enters the upper bound. Let $J_R$ be the maximum information in $R$ coherent copies along a line from the true device to a candidate fit. For a stopped block of duration $\tau$ and reach probabilities $p_j$, the Fisher information $I$ satisfies
+\begin{equation}
+     I\le6\frac{J_R}R\left\{\mathbb E\tau+
+                                 \frac{(\sum_j\sqrt{p_j})^2}{R}\right\}.
+\end{equation}
+To bound the contribution of the first $\lceil R/2\rceil$ calls, repeat the truncated experiment in $R$ slots until another copy might overflow. The bound for the first group is proportional to the expected duration. For each later group of the same size, condition on reaching the first call of the group and add the derivative norms. Summed over blocks in expectation the terms in braces cost at most $m+F/R$. Integration from the true device to the candidate fit turns the information bound into an error in event probability (Supplementary Theorem~S36).
+
+\subsection*{Learning a field from binary observations}\phantomsection\addcontentsline{toc}{subsection}{Learning a field from binary observations}
+
+I take the supremum of half the trace norm of the difference between the two output states over finite protocols, with no common bound on the number of interventions or the dimension of the laboratory. I use independent preparations with classical adaptation. For the bounded model take
+\begin{equation}
+    H(t)/\hbar=\sum_{j=1}^3 P_j\otimes B_j(t),\qquad
+    \|B_j(t)\|\le A,\qquad 0\le t\le T ,
+\end{equation}
+where $P_j$ are Pauli matrices and the $B_j$ are strongly measurable Hermitian operators in the Bochner sense. The initial environment state is independent of the input. Moments are inner products between pairs of ordered products applied to a purification of the initial environment state. Uniform approximation by dyadic averaging is equivalent to relative compactness of each moment family in $L^1$. I require uniformity over a class in the setting of process tomography and spin measurements of correlations\cite{process,white,continuous,weak}.
+
+Random signs on disjoint intervals and local spin measurements isolate integrals of the ordered moments against products of real functions bounded by one. For example, on a product of probability spaces write $f=\langle v,A_1(t_1)\cdots A_n(t_n)w\rangle$ with real contractions and unit vectors. If $\iota$ is the supremum of the absolute integrals of the function against such products, then
+\begin{equation}
+       \|f\|_1\le\|f\|_2\le (2e)^{n/2}\iota^{1/n}.
+\end{equation}
+The exponent is optimal at every $n\ge2$ (Supplementary Lemma~S46). I use the product integral bound on ordered rectangles. Polynomial truncation in the pulse strengths bounds moment errors of total order $n$ by $C_{A,T}^n L^2\delta^{1/n}$. Balancing against the factorial tail of the time-ordered expansion gives equation~(\ref{n:inverse}).
+
+For the Gaussian model assume a fixed number of centred fields on $[0,1]$, Wick factorization and ordered covariance $C(t)=\int e^{-i\omega t}\,{\rm d}\mu(\omega)$ with a positive matrix measure\cite{mascherpa,tamascelli,multi,psv,steven}. The sum of the supremum operator norms of the controlled couplings is bounded by $G$. Equation~(\ref{n:field}) assumes $\int(1+|\omega|^s)\operatorname{Tr}{\rm d}\mu\le M$ for fixed positive $G,M$. I impose no bandwidth limit.
+
+The fourth-power norm of the error in the Fourier coefficients of $(1-|t|)C(t)$ on $[-1,1]$ controls every output error. I use two modulations and the negative of each. Within each pair of opposite paths I take the difference for the odd output and the sum for the even output. Dividing the overlap of the two odd outputs by the overlap of the two even outputs cancels the common time-ordering phase. Counts in the first batch determine how I allocate the second batch across frequencies. Missed detections alone cannot create a count at zero power (Supplementary Theorem~S40). For the converse I hide a line among orthogonal frequencies and bound the sum of detector responses by Bessel's inequality (Supplementary Appendix~P).
+
+\subsection*{Tidal template and measurement schedule}\phantomsection\addcontentsline{toc}{subsection}{Tidal template and measurement schedule}
+
+I use a leading quadrupole signal at $D_0=2.53\times10^{20}$ m in the direction of Sagittarius A$^\ast$\cite{gravity22,xu,hughes}. I assume unit transfer into a freely falling frame. I fix the orbital plane to the ecliptic at J2000.0 (noon on 1 January 2000 in Terrestrial Time). The reference plane fixes the axes and leaves the emission date free. For a circular orbit of radius one astronomical unit, the tidal components are proportional to $(1+q^2)\cos(2\theta)$ and $2q\sin(2\theta)$. Here $q$ is the projection of the orbit normal onto the line of sight and $\theta$ is the orbital phase at emission, $D_0/c$ before reception. Since $q\ne0$ and the phase changes slowly, the integrated response is bounded away from zero at every release date.
+
+For the tabulated test I calculate the tide of the Sun and eight planetary system barycentres. I subtract the tide recalculated without the Earth--Moon barycentre and add the internal Earth--Moon tide. The alternative assignment uses the relative orbit of the Earth--Moon barycentre with the original forces and the same internal tide. I use DE440s states and geometric Horizons vectors\cite{de440,horizons}. I sample both polarizations of the tide, half the second time derivative of the strain, every 250 s, starting at Julian date 2451545.0 in barycentric dynamical time. The start date specifies the tabulated test waveform. The incident field is classical and couples to nonrelativistic matter\cite{speli,gwlimit}. Predicting the motion of a particular pair of grains requires the local dynamics and transfer of the radiation.
+
+For free motion I fit a quadratic through the three samples in each 500 s panel. With complex transverse separation $x=x_1+{\rm i}x_2$, tide $E=E_++{\rm i}E_\times$ and zero initial velocity, $\ddot x=E(t)\overline{x}$ gives
+\begin{equation}
+ x(T)-x(0)=\overline{x(0)}\int_0^T(T-t)E(t)\,{\rm d}t+R.
+\end{equation}
+The integral operator has norm at most $T^2\sup|E|\le10^{-32}$. Applying the integral operator twice bounds $|R|$ by $2\times10^{-64}|x(0)|$. The Lean proof starts with the samples and interpolation (Supplementary Proposition~S48).
+
+For the controlled experiment I use equal masses of density $2{,}000\,{\rm kg\,m^{-3}}$ and equivalent spherical diameter $1.5\,\mu{\rm m}$. The reduced mass times the squared maximum separation of one diameter is $I=3.98\times10^{-27}\,{\rm kg\,m^2}$. I control opposite quadrupoles in the two branches and assume no other coupling to the source. Simpson weights $(1,4,1)$ times $500/6$ s per panel define the interaction. A shared endpoint contributes to both panels.
+
+For pulse $j$ let $w_j$ be the duration and $E_j$ the two-component tide at the sample.
+
+I allow any coherent apparatus whose Hamiltonians on two inputs differ in operator norm by at most $I\|\Delta E_j\|/2$ during pulse $j$. Set
+\begin{equation}
+ d=\frac{I}{2\hbar}\inf_{Z\in N}\sum_jw_j\|E_j-Z_j\|,
+ \qquad D=\min\{d,\pi/2\},
+\end{equation}
+where $N$ is the subspace of possible background waveforms. The input is $X$ or $X+E$ for the same $X\in N$. The largest guaranteed success probability for equal priors is $(1+\sin D)/2$.
+
+More generally one experiment can meet a given closed convex condition on the two finite output laws for every $X$ exactly when some admissible pair $p,q$ satisfies $\sum_y\sqrt{p_yq_y}\ge\cos D$. I use the fidelity approach to waveform detection\cite{tsang} and averaging over unknown transformations\cite{huntku}. Here the translations act on the inputs. I bound the angle between vectors of square roots of probabilities by the integrated norm of the Hamiltonian difference in units of $\hbar$. A fitted offset $Z$ would change the background between hypotheses. Average the paired records for $X=0,Z,\ldots,(m-1)Z$. Advance the list of background-only inputs by one step. The inputs in each new pair differ by $E-Z$, and undoing the shift costs at most $1/\sqrt m$ in affinity. Let $m$ increase.
+
+A linear functional attaining the distance to $N$ gives the quadrupole settings. Reduce the strength if $d>\pi/2$. The two final qubit states have overlap $\cos D$. I match the Gram matrix of the two states to the Gram matrix of vectors giving probabilities $p,q$. The resulting readout depends on the condition and works for every background in the subspace (Supplementary Theorem~S41).
+
+Assume now that the Hamiltonian is affine in the tide. If the entire signal has a single unknown sign, the best guaranteed contrast between detection and false alarm probabilities falls from $\sin D$ to $\sin^2 D$. Let $\psi_0,\psi_\pm$ denote the states for no signal and for the two signs of the signal. For $d\le\pi/2$ the norm of $\psi_+-\psi_-$ for the fitted residual is at most twice the sine of the accumulated action. Integrating gives $\|\psi_++\psi_--2\psi_0\|\le2(1-\cos D)$. To obtain the upper bound, apply the operator for reporting no signal and shift the backgrounds in opposite directions for the two signs. Projection onto the state orthogonal to the null state attains the squared contrast.
+
+Why require affine coupling? With zero background a qubit rotation proportional to the magnitude of each pulse satisfies the same difference bound. The magnitude coupling gives the same nonzero rotation for either sign and attains $\sin D$ contrast for $0<D<\pi/2$. \par For the circular orbit with affine coupling, phases a quarter orbit apart give opposite signals. The bound for two signs therefore applies to unknown orbital phase. The two settings in the Article separate the sine and cosine of twice the phase at the midpoint. I chose the two orientation probabilities to equalize the leading responses (Supplementary Theorem~S42 and Proposition~S43).
+
+Let $a$ be the Earth amplitude and $b$ a constant two-component tide. In a block $K$ of $n_K$ panels the relative phase is
+\begin{equation}
+       \phi_K=\frac I\hbar\sum_{j\in K} w_j\, h_j^\mathsf{T}(a E_j+b),
+              \qquad \|h_j\|\le1 .
+\end{equation}
+The control vector $h_j$ has twice the separation angle and length equal to the squared separation in particle diameters. I remove the nominal phase and measure a sign at the end of the block. The outcomes $+1$ and $-1$ have mean $v^{n_K}\sin\phi_K$ for $v=1$ or $0.99$. The largest inverse local standard deviation for estimating $a$ with zero response to both entries of $b$ is
+\begin{equation}
+ \frac I\hbar\min_{\lambda\in{\mathbb R}^2}
+       \max_{\mathcal L}
+       \left\{\sum_{K\in\mathcal L}v^{2n_K}
+               \left(\sum_{j\in K}w_j\|E_j-\lambda\|\right)^2\right\}^{1/2}.
+\label{n:fit}
+\end{equation}
+The inner maximum ranges over permitted partitions into blocks. With a protected qubit and fresh noisy sensors, replace each block's attenuated sum in equation~(\ref{n:fit}) by $H(d)$ from equation~(\ref{n:H}) with one derivative per panel $i$,
+\begin{equation}
+         d_i=\sum_{j\in i} w_j\|E_j-\lambda\|.
+\end{equation}
+I add the three phases before applying noise once per panel. Both models use $v=0.99$ at full strength. I declare each duration at the start of the block. Controls, readout and resets are free.
+
+I align $h_j$ with the residual $E_j-\lambda$. Convex separation over randomized designs gives the minimum over $\lambda$\cite{elfving,vnu,listqian}. For each model four tangent planes confine the minimizing offsets to a square. An integer recursion over 20,100 intervals excludes all other partitions on the square. The optimum cancels both nuisance slopes (Supplementary Appendices~R and S).
+
+At $v=0.99$ I weight the sign from block $K$ in proportion to $v^{n_K}\sum_{j\in K}w_j\|E_j-\lambda\|$ at the minimizing fit. Now allow known panel visibilities in $(0,0.991]$. Multiply each weight by the original visibility of the block and divide by the new visibility of the block. The worst ratio of the resulting precision to the precision of a refitted final readout lies in $[4.66886,4.66949)$ at $0.01\%$ pointwise error relative to the mean magnitude and $[4.0189,4.0815)$ at $0.1\%$ (Supplementary Proposition~S49).
+\subsection*{Verification and use of AI}\phantomsection\addcontentsline{toc}{subsection}{Verification and use of AI}
+
+I used OpenResearch for exploration and OpenAI Codex with GPT-6 for mathematical development, proof drafting, literature searches, software, numerical checks, figures and manuscript preparation. GPT-6.3 Astra assisted with formalization and draft evaluation. The Lean archive identifies the formalized arguments and their hypotheses. I used calculated waveforms and simulated measurements to check the predictions.
+
+\backmatter
+
+\section*{Data availability}\phantomsection\addcontentsline{toc}{section}{Data availability}
+The research archive contains the waveform, estimator settings, timing certificates and figure data. I identify the ephemerides in Methods.
+
+\section*{Code availability}\phantomsection\addcontentsline{toc}{section}{Code availability}
+The computations, Lean source, dependencies and verification records are at \href{https://github.com/mingusb/quantum-learning-and-measurement}{github.com/mingusb/quantum-learning-and-measurement}. The \href{https://mingusb.github.io/quantum-learning-and-measurement/}{proof guide} links each result to its formal statements and hypotheses.
+
+\section*{Author contributions}\phantomsection\addcontentsline{toc}{section}{Author contributions}
+B.M. conceived the Solar System and Galactic Centre application, directed the investigation, proposed the physical comparisons, provided the earlier Kerr framework and guided the interpretation. The use of generative AI is described in Methods.
+
+\section*{Funding}\phantomsection\addcontentsline{toc}{section}{Funding}
+This work received no funding or donated computing resources.
+
+\section*{Competing interests}\phantomsection\addcontentsline{toc}{section}{Competing interests}
+The author declares no competing interests.
+
+\section*{License}\phantomsection\addcontentsline{toc}{section}{License}
+Copyright 2026 Brian Mingus. The preprint and its Supplementary Information are available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The original Lean code and documentation are available under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+
+\setlength{\bibsep}{0.74em}
+
+\clearpage\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\burl{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\eprint}[2][]{\url{#2}}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem{parbmq}
+\bibinfo{author}{Bavaresco, J.}, \bibinfo{author}{Murao, M.} \&
+  \bibinfo{author}{Quintino, M.~T.}
+\newblock \bibinfo{title}{{Strict hierarchy between parallel, sequential, and
+  indefinite-causal-order strategies for channel discrimination}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{127}}, \bibinfo{pages}{200504}
+  (\bibinfo{year}{2021}).
+
+\bibitem{bavaensemble}
+\bibinfo{author}{Bavaresco, J.}, \bibinfo{author}{Murao, M.} \&
+  \bibinfo{author}{Quintino, M.~T.}
+\newblock \bibinfo{title}{{Unitary channel discrimination beyond group
+  structures: Advantages of sequential and indefinite-causal-order
+  strategies}}.
+\newblock \emph{\bibinfo{journal}{Journal of Mathematical Physics}}
+  \textbf{\bibinfo{volume}{63}}, \bibinfo{pages}{042203}
+  (\bibinfo{year}{2022}).
+
+\bibitem{combs}
+\bibinfo{author}{Chiribella, G.}, \bibinfo{author}{D'Ariano, G.~M.} \&
+  \bibinfo{author}{Perinotti, P.}
+\newblock \bibinfo{title}{{Theoretical framework for quantum networks}}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{80}}, \bibinfo{pages}{022339}
+  (\bibinfo{year}{2009}).
+
+\bibitem{strategy}
+\bibinfo{author}{Gutoski, G.}
+\newblock \bibinfo{title}{{On a measure of distance for quantum strategies}}.
+\newblock \emph{\bibinfo{journal}{Journal of Mathematical Physics}}
+  \textbf{\bibinfo{volume}{53}}, \bibinfo{pages}{032202}
+  (\bibinfo{year}{2012}).
+
+\bibitem{liuorders}
+\bibinfo{author}{Liu, Q.}, \bibinfo{author}{Hu, Z.}, \bibinfo{author}{Yuan, H.}
+  \& \bibinfo{author}{Yang, Y.}
+\newblock \bibinfo{title}{{Optimal strategies of quantum metrology with a
+  strict hierarchy}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{130}}, \bibinfo{pages}{070803}
+  (\bibinfo{year}{2023}).
+
+\bibitem{mothe}
+\bibinfo{author}{Mothe, R.}, \bibinfo{author}{Branciard, C.} \&
+  \bibinfo{author}{Abbott, A.~A.}
+\newblock \bibinfo{title}{{Reassessing the advantage of indefinite causal
+  orders for quantum metrology}}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{109}}, \bibinfo{pages}{062435}
+  (\bibinfo{year}{2024}).
+
+\bibitem{parwei}
+\bibinfo{author}{Wei, W.}, \bibinfo{author}{Li, Y.} \& \bibinfo{author}{Pang,
+  S.}
+\newblock \bibinfo{title}{{Fundamental Limits of Quantum Metrology Beyond Fixed
+  Causal Order}} (\bibinfo{year}{2026}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2609.05355}{{arXiv:2609.05355}}}}.
+
+\bibitem{jenne}
+\bibinfo{author}{Jenne, J.~H.} \& \bibinfo{author}{Arvidsson-Shukur, D. R.~M.}
+\newblock \bibinfo{title}{{Quantum Learnability is Arbitrarily Distillable}}
+  (\bibinfo{year}{2021}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2104.09520}{{arXiv:2104.09520}}}}.
+
+\bibitem{combespost}
+\bibinfo{author}{Combes, J.}, \bibinfo{author}{Ferrie, C.},
+  \bibinfo{author}{Jiang, Z.} \& \bibinfo{author}{Caves, C.~M.}
+\newblock \bibinfo{title}{{Quantum limits on post-selected, probabilistic
+  quantum metrology}}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{89}}, \bibinfo{pages}{052117}
+  (\bibinfo{year}{2014}).
+
+\bibitem{yangpost}
+\bibinfo{author}{Yang, J.}
+\newblock \bibinfo{title}{{Theory of Compression Channels for Postselected
+  Quantum Metrology}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{132}}, \bibinfo{pages}{250802}
+  (\bibinfo{year}{2024}).
+
+\bibitem{cll}
+\bibinfo{author}{Chen, S.}, \bibinfo{author}{Li, J.} \& \bibinfo{author}{Liu,
+  A.}
+\newblock \bibinfo{title}{{An optimal tradeoff between entanglement and copy
+  complexity for state tomography}} (\bibinfo{year}{2024}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2402.16353}{{arXiv:2402.16353}}}}.
+
+\bibitem{klmr}
+\bibinfo{author}{Keskin, U.}, \bibinfo{author}{Luo, J.},
+  \bibinfo{author}{Majid, M.} \& \bibinfo{author}{Radzihovsky, M.}
+\newblock \bibinfo{title}{{Tight Lower Bounds for State Tomography with Limited
+  Entanglement}} (\bibinfo{year}{2026}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2609.05718}{{arXiv:2609.05718}}}}.
+
+\bibitem{nayakzhou}
+\bibinfo{author}{Nayak, A.} \& \bibinfo{author}{Zhou, X.}
+\newblock \bibinfo{title}{{Optimal Low-Rank Quantum State Tomography with
+  Bounded-Sample Joint Measurements}} (\bibinfo{year}{2026}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2609.10514}{{arXiv:2609.10514}}}}.
+
+\bibitem{bittelpub}
+\bibinfo{author}{Mele, A.~A.} \& \bibinfo{author}{Bittel, L.}
+\newblock \bibinfo{title}{{Optimal learning of quantum channels in diamond
+  distance}}.
+\newblock \emph{\bibinfo{journal}{Nature Physics}}  (\bibinfo{year}{2026}).
+
+\bibitem{dilationrate}
+\bibinfo{author}{Chen, K.}, \bibinfo{author}{Girardi, F.},
+  \bibinfo{author}{Oufkir, A.}, \bibinfo{author}{Yu, N.} \&
+  \bibinfo{author}{Zhang, Z.}
+\newblock \bibinfo{title}{{Quantum channel tomography: optimal bounds and a
+  Heisenberg-to-classical phase transition}} (\bibinfo{year}{2026}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2604.17369}{{arXiv:2604.17369}}}}.
+
+\bibitem{memoryadv}
+\bibinfo{author}{Bravo-Prieto, C.}, \bibinfo{author}{Gong, W.} \&
+  \bibinfo{author}{Mele, A.~A.}
+\newblock \bibinfo{title}{{Quantum memory advantage for quantum process
+  tomography}} (\bibinfo{year}{2026}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2607.13476}{{arXiv:2607.13476}}}}.
+
+\bibitem{uyuan}
+\bibinfo{author}{Yuan, H.}
+\newblock \bibinfo{title}{{Sequential feedback scheme outperforms the parallel
+  scheme for Hamiltonian parameter estimation}} (\bibinfo{year}{2016}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/1601.04466}{{arXiv:1601.04466}}}}.
+
+\bibitem{ureversal}
+\bibinfo{author}{G{\'o}recki, W.}
+\newblock \bibinfo{title}{{Heisenberg Limit beyond Quantum Fisher Information}}
+  (\bibinfo{year}{2023}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2304.14370}{{arXiv:2304.14370}}}}.
+
+\bibitem{certcwz}
+\bibinfo{author}{Chen, K.}, \bibinfo{author}{Wang, Q.} \&
+  \bibinfo{author}{Zhang, Z.}
+\newblock \bibinfo{title}{{Strict Hierarchy for Quantum Channel Certification
+  to Unitary}}.
+\newblock \emph{\bibinfo{journal}{LIPIcs, 53rd International Colloquium on
+  Automata, Languages, and Programming (ICALP 2026)}}
+  \textbf{\bibinfo{volume}{374}}, \bibinfo{pages}{59:1--59:12}
+  (\bibinfo{year}{2026}).
+
+\bibitem{certffgo}
+\bibinfo{author}{Fawzi, O.}, \bibinfo{author}{Flammarion, N.},
+  \bibinfo{author}{Garivier, A.} \& \bibinfo{author}{Oufkir, A.}
+\newblock \bibinfo{title}{{Quantum Channel Certification with Incoherent
+  Measurements}}.
+\newblock \emph{\bibinfo{journal}{Proceedings of the 36th Conference on
+  Learning Theory}} \textbf{\bibinfo{volume}{195}}, \bibinfo{pages}{1822--1884}
+  (\bibinfo{year}{2023}).
+\newblock \urlprefix\url{https://proceedings.mlr.press/v195/fawzi23a.html}.
+
+\bibitem{strategyfid}
+\bibinfo{author}{Gutoski, G.}, \bibinfo{author}{Rosmanis, A.} \&
+  \bibinfo{author}{Sikora, J.}
+\newblock \bibinfo{title}{{Fidelity of quantum strategies with applications to
+  cryptography}}.
+\newblock \emph{\bibinfo{journal}{Quantum}} \textbf{\bibinfo{volume}{2}},
+  \bibinfo{pages}{89} (\bibinfo{year}{2018}).
+
+\bibitem{elfving}
+\bibinfo{author}{Elfving, G.}
+\newblock \bibinfo{title}{{Optimum Allocation in Linear Regression Theory}}.
+\newblock \emph{\bibinfo{journal}{The Annals of Mathematical Statistics}}
+  \textbf{\bibinfo{volume}{23}}, \bibinfo{pages}{255--262}
+  (\bibinfo{year}{1952}).
+
+\bibitem{vnu}
+\bibinfo{author}{Suzuki, J.}, \bibinfo{author}{Yang, Y.} \&
+  \bibinfo{author}{Hayashi, M.}
+\newblock \bibinfo{title}{{Quantum state estimation with nuisance parameters}}.
+\newblock \emph{\bibinfo{journal}{Journal of Physics A: Mathematical and
+  Theoretical}} \textbf{\bibinfo{volume}{53}}, \bibinfo{pages}{453001}
+  (\bibinfo{year}{2020}).
+
+\bibitem{acinone}
+\bibinfo{author}{Ac{\'i}n, A.}
+\newblock \bibinfo{title}{{Statistical distinguishability between unitary
+  operations}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{87}}, \bibinfo{pages}{177901}
+  (\bibinfo{year}{2001}).
+
+\bibitem{duanfeng}
+\bibinfo{author}{Duan, R.}, \bibinfo{author}{Feng, Y.} \&
+  \bibinfo{author}{Ying, M.}
+\newblock \bibinfo{title}{{Entanglement Is Not Necessary for Perfect
+  Discrimination between Unitary Operations}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{98}}, \bibinfo{pages}{100503}
+  (\bibinfo{year}{2007}).
+
+\bibitem{viskol}
+\bibinfo{author}{Ko{\l}ody{\'n}ski, J.} \&
+  \bibinfo{author}{Demkowicz-Dobrza{\'n}ski, R.}
+\newblock \bibinfo{title}{{Efficient tools for quantum metrology with
+  uncorrelated noise}}.
+\newblock \emph{\bibinfo{journal}{New Journal of Physics}}
+  \textbf{\bibinfo{volume}{15}}, \bibinfo{pages}{073043}
+  (\bibinfo{year}{2013}).
+
+\bibitem{phaseasym}
+\bibinfo{author}{Zhou, S.} \& \bibinfo{author}{Jiang, L.}
+\newblock \bibinfo{title}{{Asymptotic theory of quantum channel estimation}}.
+\newblock \emph{\bibinfo{journal}{PRX Quantum}} \textbf{\bibinfo{volume}{2}},
+  \bibinfo{pages}{010343} (\bibinfo{year}{2021}).
+
+\bibitem{echoCDP}
+\bibinfo{author}{Chiribella, G.}, \bibinfo{author}{D'Ariano, G.~M.} \&
+  \bibinfo{author}{Perinotti, P.}
+\newblock \bibinfo{title}{{Transforming quantum operations: quantum
+  supermaps}}.
+\newblock \emph{\bibinfo{journal}{EPL}} \textbf{\bibinfo{volume}{83}},
+  \bibinfo{pages}{30004} (\bibinfo{year}{2008}).
+
+\bibitem{umats}
+\bibinfo{author}{Matsumoto, K.}
+\newblock \bibinfo{title}{{A new approach to the Cramer-Rao type bound of the
+  pure state model}} (\bibinfo{year}{1997}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/quant-ph/9711008}{{arXiv:quant-ph/9711008}}}}.
+
+\bibitem{ugorecki}
+\bibinfo{author}{G{\'o}recki, W.}, \bibinfo{author}{Zhou, S.},
+  \bibinfo{author}{Jiang, L.} \& \bibinfo{author}{Demkowicz-Dobrza{\'n}ski, R.}
+\newblock \bibinfo{title}{{Optimal probes and error-correction schemes in
+  multi-parameter quantum metrology}}.
+\newblock \emph{\bibinfo{journal}{Quantum}} \textbf{\bibinfo{volume}{4}},
+  \bibinfo{pages}{288} (\bibinfo{year}{2020}).
+
+\bibitem{psw}
+\bibinfo{author}{Pelecanos, A.}, \bibinfo{author}{Spilecki, J.} \&
+  \bibinfo{author}{Wright, J.}
+\newblock \bibinfo{title}{{The debiased Keyl's algorithm: a new unbiased
+  estimator for full state tomography}} (\bibinfo{year}{2025}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2510.07788}{{arXiv:2510.07788}}}}.
+
+\bibitem{process}
+\bibinfo{author}{White, G. A.~L.}, \bibinfo{author}{Pollock, F.~A.},
+  \bibinfo{author}{Hollenberg, L. C.~L.}, \bibinfo{author}{Modi, K.} \&
+  \bibinfo{author}{Hill, C.~D.}
+\newblock \bibinfo{title}{{Non-Markovian Quantum Process Tomography}}.
+\newblock \emph{\bibinfo{journal}{PRX Quantum}} \textbf{\bibinfo{volume}{3}},
+  \bibinfo{pages}{020344} (\bibinfo{year}{2022}).
+
+\bibitem{white}
+\bibinfo{author}{White, G. A.~L.}, \bibinfo{author}{Hollenberg, L. C.~L.},
+  \bibinfo{author}{Hill, C.~D.} \& \bibinfo{author}{Modi, K.}
+\newblock \bibinfo{title}{{Practical learning of multi-time statistics in open
+  quantum systems}} (\bibinfo{year}{2024}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2412.17862}{{arXiv:2412.17862}}}}.
+
+\bibitem{continuous}
+\bibinfo{author}{Wassner, C.}, \bibinfo{author}{Fuksa, J.},
+  \bibinfo{author}{Eisert, J.} \& \bibinfo{author}{White, G. A.~L.}
+\newblock \bibinfo{title}{{An operational continuum limit of quantum combs}}
+  (\bibinfo{year}{2026}).
+\newblock
+  \bibinfo{eprint}{{\href{https://arxiv.org/abs/2601.16974}{{arXiv:2601.16974}}}}.
+
+\bibitem{weak}
+\bibinfo{author}{Wang, P.}, \bibinfo{author}{Chen, C.}, \bibinfo{author}{Peng,
+  X.}, \bibinfo{author}{Wrachtrup, J.} \& \bibinfo{author}{Liu, R.-B.}
+\newblock \bibinfo{title}{{Characterization of Arbitrary-Order Correlations in
+  Quantum Baths by Weak Measurement}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{123}}, \bibinfo{pages}{050603}
+  (\bibinfo{year}{2019}).
+
+\bibitem{mascherpa}
+\bibinfo{author}{Mascherpa, F.}, \bibinfo{author}{Smirne, A.},
+  \bibinfo{author}{Huelga, S.~F.} \& \bibinfo{author}{Plenio, M.~B.}
+\newblock \bibinfo{title}{{Open Systems with Error Bounds: Spin-Boson Model
+  with Spectral Density Variations}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{118}}, \bibinfo{pages}{100401}
+  (\bibinfo{year}{2017}).
+
+\bibitem{tamascelli}
+\bibinfo{author}{Tamascelli, D.}, \bibinfo{author}{Smirne, A.},
+  \bibinfo{author}{Huelga, S.~F.} \& \bibinfo{author}{Plenio, M.~B.}
+\newblock \bibinfo{title}{{Nonperturbative Treatment of non-Markovian Dynamics
+  of Open Quantum Systems}}.
+\newblock \emph{\bibinfo{journal}{Physical Review Letters}}
+  \textbf{\bibinfo{volume}{120}}, \bibinfo{pages}{030402}
+  (\bibinfo{year}{2018}).
+
+\bibitem{multi}
+\bibinfo{author}{Smirne, A.}, \bibinfo{author}{Tamascelli, D.},
+  \bibinfo{author}{Lim, J.}, \bibinfo{author}{Plenio, M.~B.} \&
+  \bibinfo{author}{Huelga, S.~F.}
+\newblock \bibinfo{title}{{Non-Perturbative Treatment of Open-System Multi-Time
+  Expectation Values in Gaussian Bosonic Environments}}.
+\newblock \emph{\bibinfo{journal}{Open Systems \& Information Dynamics}}
+  \textbf{\bibinfo{volume}{29}}, \bibinfo{pages}{2250019}
+  (\bibinfo{year}{2022}).
+
+\bibitem{psv}
+\bibinfo{author}{Paz-Silva, G.~A.}, \bibinfo{author}{Norris, L.~M.} \&
+  \bibinfo{author}{Viola, L.}
+\newblock \bibinfo{title}{{Multiqubit spectroscopy of Gaussian quantum noise}}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{95}}, \bibinfo{pages}{022121}
+  (\bibinfo{year}{2017}).
+
+\bibitem{steven}
+\bibinfo{author}{Steven, K.}, \bibinfo{author}{Coupe, E.}, \bibinfo{author}{Yu,
+  Q.} \& \bibinfo{author}{Paz-Silva, G.~A.}
+\newblock \bibinfo{title}{{Control-centric quantum noise spectroscopy of
+  time-ordered polyspectra}}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{114}}, \bibinfo{pages}{032606}
+  (\bibinfo{year}{2026}).
+
+\bibitem{gravity22}
+\bibinfo{author}{{GRAVITY Collaboration}}.
+\newblock \bibinfo{title}{{Mass distribution in the Galactic Center based on
+  interferometric astrometry of multiple stellar orbits}}.
+\newblock \emph{\bibinfo{journal}{Astronomy \& Astrophysics}}
+  \textbf{\bibinfo{volume}{657}}, \bibinfo{pages}{L12} (\bibinfo{year}{2022}).
+
+\bibitem{xu}
+\bibinfo{author}{Xu, S.} \emph{et~al.}
+\newblock \bibinfo{title}{{A Milliarcsecond-accurate Position for Sagittarius
+  A*}}.
+\newblock \emph{\bibinfo{journal}{The Astrophysical Journal}}
+  \textbf{\bibinfo{volume}{940}}, \bibinfo{pages}{15} (\bibinfo{year}{2022}).
+
+\bibitem{hughes}
+\bibinfo{author}{Flanagan, E.~E.} \& \bibinfo{author}{Hughes, S.~A.}
+\newblock \bibinfo{title}{{The basics of gravitational wave theory}}.
+\newblock \emph{\bibinfo{journal}{New Journal of Physics}}
+  \textbf{\bibinfo{volume}{7}}, \bibinfo{pages}{204} (\bibinfo{year}{2005}).
+
+\bibitem{de440}
+\bibinfo{author}{Park, R.~S.}, \bibinfo{author}{Folkner, W.~M.},
+  \bibinfo{author}{Williams, J.~G.} \& \bibinfo{author}{Boggs, D.~H.}
+\newblock \bibinfo{title}{{The JPL Planetary and Lunar Ephemerides DE440 and
+  DE441}}.
+\newblock \emph{\bibinfo{journal}{The Astronomical Journal}}
+  \textbf{\bibinfo{volume}{161}}, \bibinfo{pages}{105} (\bibinfo{year}{2021}).
+
+\bibitem{horizons}
+\bibinfo{author}{{Jet Propulsion Laboratory}}.
+\newblock \bibinfo{title}{{Horizons API}} (\bibinfo{year}{2026}).
+\newblock \urlprefix\url{https://ssd-api.jpl.nasa.gov/doc/horizons.html}.
+
+\bibitem{speli}
+\bibinfo{author}{Speliotopoulos, A.~D.} \& \bibinfo{author}{Chiao, R.~Y.}
+\newblock \bibinfo{title}{{Coupling of linearized gravity to nonrelativistic
+  test particles: Dynamics in the general laboratory frame}}.
+\newblock \emph{\bibinfo{journal}{Physical Review D}}
+  \textbf{\bibinfo{volume}{69}}, \bibinfo{pages}{084013}
+  (\bibinfo{year}{2004}).
+
+\bibitem{gwlimit}
+\bibinfo{author}{Gaudio, S.}
+\newblock \bibinfo{title}{{Fundamental limits of quantum sensors for
+  gravitational wave detection}}.
+\newblock \emph{\bibinfo{journal}{Classical and Quantum Gravity}}
+  \textbf{\bibinfo{volume}{43}}, \bibinfo{pages}{165003}
+  (\bibinfo{year}{2026}).
+
+\bibitem{tsang}
+\bibinfo{author}{Tsang, M.} \& \bibinfo{author}{Nair, R.}
+\newblock \bibinfo{title}{{Fundamental quantum limits to waveform detection}}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{86}}, \bibinfo{pages}{042115}
+  (\bibinfo{year}{2012}).
+
+\bibitem{huntku}
+\bibinfo{author}{Kumagai, W.} \& \bibinfo{author}{Hayashi, M.}
+\newblock \bibinfo{title}{{Quantum hypothesis testing for Gaussian states:
+  quantum analogues of $\chi^2$, $t$-, and $F$-tests}}.
+\newblock \emph{\bibinfo{journal}{Commun. Math. Phys.}}
+  \textbf{\bibinfo{volume}{318}}, \bibinfo{pages}{535--574}
+  (\bibinfo{year}{2013}).
+
+\bibitem{listqian}
+\bibinfo{author}{Qian, T.}, \bibinfo{author}{Bringewatt, J.},
+  \bibinfo{author}{Boettcher, I.}, \bibinfo{author}{Bienias, P.} \&
+  \bibinfo{author}{Gorshkov, A.~V.}
+\newblock \bibinfo{title}{{Optimal Measurement of Field Properties with Quantum
+  Sensor Networks}}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{103}}, \bibinfo{pages}{L030601}
+  (\bibinfo{year}{2021}).
+
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,72 @@
+<style>
+header{background:#081e2c;border-color:#17998e;gap:13px;padding-block:15px;flex-wrap:wrap}
+header>div{flex:1 1 495px}
+header .by{color:#86e2d8}
+header h1{font-size:clamp(21px,2.1vw,31px)}
+header nav,.downloads{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header nav a,header nav a:visited{color:white;font-size:14px;text-decoration:none;padding:6px 10px;border-radius:4px}
+header nav a:hover{background:#244454}
+header nav a:first-child,header nav a:first-child:visited{background:#b0f4e8;color:#0b3040;font-weight:650}
+header nav a:last-child{border:1px solid #54828b}
+.downloads a{border:1px solid #c7d6d0;background:white;text-decoration:none;border-radius:5px;padding:6px 12px;font-weight:600;font-size:14px}
+.downloads{margin-bottom:10px}
+.downloads a:first-child{background:#085f59;color:#fff;border-color:#085f59}.downloads a:hover{box-shadow:0 0 0 2px #91bfba}
+.layoutnote{font-size:15px;margin:0 0 14px;color:#37524e}.layoutnote a{font-weight:600}
+.module a{font-family:"Cascadia Mono",Consolas,monospace;font-size:14px}
+details .sourcejump{display:inline-block;line-height:1.6;margin-top:9px;font-weight:600;font-size:14px}
+a.badge{text-decoration:none}a.badge:hover{text-decoration:underline}
+@media(max-width:790px){header nav{gap:3px}header nav a,header nav a:visited{font-size:13px;padding:5px 8px}.dir{flex-wrap:wrap}.items{max-height:160px}.by{letter-spacing:.8px!important}}
+@media print{header nav,.downloads,.sourcejump{display:none}}
+</style>
+<script>
+(()=>{
+ const a=(href,title,css='')=>{const n=document.createElement('a');n.href=href;n.textContent=title;n.className=css;return n};
+ const nav=document.createElement('nav');nav.ariaLabel='Research files';
+ nav.append(a("article.pdf","Article"),a("supplement.pdf","Supplement"),a("library.html","Lean library"),a("#guide","Guide"));
+ document.querySelector("header .how").replaceWith(nav);
+ function additional(){
+   const x=dict[active()];
+   if(!x){
+     const box=document.createElement("div");box.className="downloads";
+     const lean=a("lean.zip","Lean sources and checks");lean.download=q.archive;
+     const offline=a("Derivations.zip","Offline guide");offline.download="Derivations.zip";
+     box.append(a("article.pdf","Article · 25 pages"),a("supplement.pdf","Supplement · 151 pages"),lean,offline,a("paper-source.zip","LaTeX source"),a("audit.html","Joint proof and calculations"));
+     const note=document.createElement("p");note.className="layoutnote";
+     note.append("The article includes ",a("article.pdf#page=13","Methods from page 13")," and ",a("article.pdf#page=22","references from page 22"),". The supplement contains the derivations.");
+     page.querySelector("h2").after(box,note);
+     const choices=document.createElement("p");choices.className="layoutnote";
+     choices.append("Go directly to ",a("#S7","one qubit for several parameters"),", ",a("#S10","the two gates"),", ",a("#S11","the four rotations"),", ",a("rotations.html","the list experiment"),", ",a("#S55","the three calls")," or ",a("#S48","the dust calculation"),".");
+     const flags=document.createElement("p");flags.className="layoutnote";
+     flags.append("Brian Mingus · Preprint · ",a("https://creativecommons.org/licenses/by/4.0/","CC BY 4.0")," · Lean and documentation · ",a("https://www.apache.org/licenses/LICENSE-2.0","Apache 2.0")," · ",a("https://github.com/mingusb/quantum-learning-and-measurement","Repository"));
+     note.after(choices,flags);
+     return;
+   }
+   if(["D034","D035","D153","D154","D155"].includes(x.id)){
+     const link=document.createElement('p');link.className='layoutnote';
+     link.append(a("rotations.html","How often can I recover the list?")," Change the number of devices to compare the bounds.");
+     page.querySelector("h2").after(link);
+   }
+   const badges=page.querySelectorAll(".badges .badge");
+   for(const [i,id] of (x.statements||[]).entries()){
+     const pn=titles[id].page;
+     if(pn&&badges[i+1])badges[i+1].replaceWith(a("supplement.pdf#page="+encodeURIComponent(pn),badges[i+1].textContent,"badge"));
+   }
+   let mod="";
+   for(const el of page.querySelectorAll(".module,details")){
+     if(el.classList.contains('module')){
+       mod=el.textContent.slice(0,-5);
+       el.replaceChildren(a("library.html#"+encodeURIComponent(mod),mod+".lean"));
+     }else if(mod&&el.querySelector(".decl")){
+       const name=el.querySelector(".decl").textContent;
+       el.append(a("library.html#"+encodeURIComponent(mod)+"/"+encodeURIComponent(name),"Read the Lean source →","sourcejump"));
+     }
+   }
+ }
+ const original=draw;
+ window.removeEventListener("hashchange",original);
+ draw=()=>{original();additional()};
+ window.addEventListener("hashchange",draw);
+ draw();fit();
+ if(window.ResizeObserver)new ResizeObserver(fit).observe(document.querySelector("header"));
+})();
+</script>

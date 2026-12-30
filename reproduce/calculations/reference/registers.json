@@ -1,0 +1,19 @@
+{
+  "circuits": 92,
+  "largest_errors": {
+    "total_mass": 9.880984919163893e-15,
+    "covariance": 1.4210854715202004e-13,
+    "scaled_derivative": 1.7168737542760937e-08,
+    "nominal_mean": 1.2386592216046674e-14,
+    "nuisance_response": 1.7398926325247643e-09
+  },
+  "schedule_enumerations": 5630,
+  "all_placements": {
+    "cuts": 16,
+    "larger": 8,
+    "placements": 12870,
+    "minimum": 0.2440214965345387,
+    "median": 0.28172083772335643,
+    "maximum": 0.44694318151481993
+  }
+}

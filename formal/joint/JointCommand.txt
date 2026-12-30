@@ -1,0 +1,41 @@
+open Lean Elab Command
+
+namespace PaperCheck
+
+/-- A pair consisting of a proposition and a term of that type.
+The final proof uses only named theorems and conjunction introduction. -/
+private def together (a b : Expr × Expr) : Expr × Expr :=
+  (mkAnd a.1 b.1, mkApp4 (mkConst ``And.intro) a.1 b.1 a.2 b.2)
+
+/-- Build a balanced conjunction without discarding universe parameters
+or supplying any antecedent. Data definitions are listed separately. An empty group is an error. -/
+elab "joint_proof " dst:ident " from " entries:str : command => do
+  let label := dst.getId
+  let names := (entries.getString.splitOn " ").filter (· != "")
+  if names.isEmpty then throwError "empty proof group {label}"
+  liftTermElabM do
+    let mut levels : List Name := []
+    let mut terms : Array (Expr × Expr) := #[]
+    for entry in names do
+      let n := entry.toName
+      let info ← getConstInfo n
+      unless ← Meta.isProp info.type do
+        logInfo m!"data declaration {n}"
+        continue
+      for level in info.levelParams do
+        unless levels.contains level do levels := level :: levels
+      terms := terms.push (info.type, mkConst n (info.levelParams.map Level.param))
+    if terms.isEmpty then throwError "no propositions in {label}"
+    while terms.size > 1 do
+      let mut next : Array (Expr × Expr) := #[]
+      for i in [0:(terms.size+1)/2] do
+        let x := terms[2*i]!
+        if 2*i+1 < terms.size then
+          next := next.push (together x terms[2*i+1]!)
+        else next := next.push x
+      terms := next
+    let (claim, proof) := terms[0]!
+    addDecl (.thmDecl { name := label, levelParams := levels, type := claim, value := proof })
+    logInfo m!"{label} joins {names.length} proof terms"
+
+end PaperCheck

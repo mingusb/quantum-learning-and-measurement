@@ -1,0 +1,12 @@
+{
+  "rows": 401,
+  "matching_rows": 401,
+  "largest_relative_column_error": 0.0,
+  "maximum_relative_error_strain": 1.9494944695703793e-15,
+  "maximum_relative_error_tide": 2.5753699437235906e-15,
+  "maximum_epochs_s": [
+    88500,
+    84250
+  ],
+  "jacobi_relative_rms": 0.0009085109258193377
+}

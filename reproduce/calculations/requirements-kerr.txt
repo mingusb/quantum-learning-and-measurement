@@ -1,0 +1,4 @@
+# The solver uses CPU float64 throughout.
+numpy==2.5.5
+scipy==1.18.1
+torch==2.14.1

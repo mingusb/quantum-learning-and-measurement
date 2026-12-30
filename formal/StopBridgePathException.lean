@@ -1,0 +1,99 @@
+import StopBridgePathTwo
+open Filter Metric MeasureTheory Real
+open scoped Topology ComplexConjugate ENNReal
+noncomputable section
+namespace Phase.Certification.Integrated
+
+variable {f g : ℂ → ℂ} {w z : ℂ} {r t a b : ℝ} {m n : ℕ}
+
+open Finset
+variable {X Y I D : Type} [Fintype X] [Fintype Y] [Fintype I] [Fintype D]
+  {a₀ : Y → ℂ} {b₀ : X → Y → ℂ → ℂ} {N : Y → ℕ}
+
+open Matrix UnitaryMemory QuantumLearning.CombFactor
+open scoped Matrix ComplexOrder MatrixOrder Matrix.Norms.L2Operator Kronecker InnerProductSpace
+variable [DecidableEq D] {H : Y → Mat (Slots n D)} {A : X → D → ℕ}
+
+
+namespace Cuts
+
+variable {B C E : Type} [Fintype B] [Fintype C] [Fintype E]
+  [DecidableEq B] [DecidableEq C] [DecidableEq E]
+  {q : X → ℝ} {v : X → Col D} {u : Col D} {W : Matrix (D × E) B ℂ}
+  {c S R k ε η : ℝ}
+open Transcript
+variable {Z : Y → Type} [∀ y, Fintype (Z y)]
+  {cap : ℕ} {F : Flow D B Y} {α : ℝ} {T : Y → ℝ}
+variable {L : Run D Y} {G : ∀ y, Run D (Z y)}
+open Sampling
+variable {fresh : Bool} {s : ℝ} {J : Mat (D × D)} {P : Mat B}
+  {A : Matrix C B ℂ} {M : I → Matrix C B ℂ} {L' : I → Type}
+  [∀ i, Fintype (L' i)] [∀ i, DecidableEq (L' i)]
+
+variable {R₁ R₂ : Reply D B n} {p : ℝ} {a : Col C}
+  {K : Fin n → Mat (D × D)}
+  {V : ∀ i, Matrix (L' i) B ℂ} {G' : ∀ i, Reply D (L' i) n}
+
+
+
+
+namespace Sequential
+variable {f : ℕ → Ledger} {H : Type} {P₀ C₀ : Mat (D × D) → ℝ} {A' : Mat (D × D) → Prop}
+
+namespace Loop
+variable {M : Loop D H} {root h : H} {x : (M.choice h).X}
+  {y : (M.record h x).X} {P : M.State h} {cuts : List ℕ} {b k L : ℕ} {Q : ℝ}
+
+namespace Experiment
+open Build
+variable {U : Experiment D H} {perfect : Bool} {R₀ : ℝ≥0∞}
+
+variable {l : Limit} {M : Set ℝ}
+
+open Phase.Certification.Finite
+open Engine.Machine
+
+namespace Path
+
+
+theorem two_sufficient (hv : l.Valid) (hd : Fintype.card D = 2) (he : 1/2 < ε)
+    (he' : ε ≤ 1) (hr : allowed perfect η) :
+    ∃ n : ℕ, 0 < n ∧ n ≤ Arc.cost ε η ∧ η ∈ misses (UnitFault D ε) l n := by
+  have hD : Nonempty D := Fintype.card_pos_iff.mp (by omega)
+  rcases he'.eq_or_lt with rfl | he'
+  · exact ⟨1,by decide,by rw [Arc.endpoint,Nat.cast_one],
+      monotone (every_one hv hd (le_refl 1)).1 hr.1.le⟩
+  obtain ⟨n,hn,hm,hf⟩ := uniform_qubit hd (by linarith : 0 < ε) he' hr.1
+    (hr.half.trans_lt (by norm_num))
+  obtain ⟨_,hc⟩ := plan hv (Rigid.bell_plan (hv.nonneg D) n)
+  refine ⟨n,hn,hm,hc.misses physical_gates
+    (by simp [bell_target]) ?_⟩
+  rintro J ⟨V,hv,rfl⟩
+  exact hf V hv.1 hv.2
+
+theorem qubit_between (hv : l.Valid) (hd : Fintype.card D = 2)
+    (he : 1/2 < ε) (he' : ε ≤ 1) (hr : allowed perfect η)
+    (hlo : fixed perfect (UnitFault D ε) l η ⊆ M)
+    (hhi : M ⊆ Experiment.costs perfect (UnitFault D ε) l η) :
+    Build.Product.cost_order (Arc.cost ε η) 363 1 M := by
+  obtain ⟨n,_,hn,h⟩ := two_sufficient hv hd he he' hr
+  exact Build.Product.cost_order.of_bounds (by norm_num)
+    (fun _ hc => two_lower hd he he' hr (hhi hc))
+    ⟨n,hlo (fixed_of_misses h hr),by simpa using hn⟩
+
+theorem qubit (hv : l.Valid) (hd : Fintype.card D = 2)
+    (he : 1/2 < ε) (he' : ε ≤ 1) (hr : allowed perfect η) :
+    Build.Product.cost_order (Arc.cost ε η) 363 1 (fixed perfect (UnitFault D ε) l η) ∧
+    Build.Product.cost_order (Arc.cost ε η) 363 1 (costs perfect (UnitFault D ε) l η) :=
+  ⟨qubit_between hv hd he he' hr (Set.Subset.refl _) (fixed_subset.trans costs_subset),
+    qubit_between hv hd he he' hr fixed_subset costs_subset⟩
+
+#print axioms two_sufficient
+#print axioms qubit_between
+#print axioms qubit
+end Path
+end Experiment
+end Loop
+end Sequential
+end Cuts
+end Phase.Certification.Integrated

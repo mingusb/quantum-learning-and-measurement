@@ -1,0 +1,84 @@
+import LearnBridgeFockMajorant
+
+/-!
+# A cutoff system with particle-number filtration
+-/
+
+open MeasureTheory Filter Finset
+open scoped ENNReal Topology ComplexConjugate Real TensorProduct
+noncomputable section
+namespace QuantumLearning.Stationary
+namespace Boson
+open QuantumLearning.Control (Joint)
+open QuantumLearning.Control.Joint
+open QuantumLearning.Control.Probe (Op)
+open UniformSpace
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {n m k q l : ℕ} {x y f g : E}
+open QuantumLearning.Control.Volterra
+open QuantumLearning.Control.Series (bound)
+variable {a b c t r : ℝ}
+
+structure Tower (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (a : ℝ) where
+  clip : ℕ → Op H
+  idem : ∀ q, clip q * clip q = clip q
+  contract : ∀ q, ‖clip q‖ ≤ 1
+  dense : ∀ v, Tendsto (fun q => clip q v) atTop (𝓝 v)
+  drive : ℕ → ℝ → Op H
+  rate : 0 ≤ a
+  bounded : ∀ k, Generator (drive k) (a * √(k:ℝ))
+  skew : ∀ k, Skew (drive k)
+  step : ∀ q k t, clip (q+1) * (drive k t * clip q) = drive k t * clip q
+  size : ∀ q k t, ‖drive k t * clip q‖ ≤ a * √(q+1:ℝ)
+  stable : ∀ q k t, q < k → drive k t * clip q = drive (q+1) t * clip q
+
+namespace Tower
+variable (T : Tower H a)
+
+def piece (k q n : ℕ) (t : ℝ) := iter (T.drive k) 0 n t * T.clip q
+
+theorem piece_zero (k q : ℕ) (t : ℝ) : T.piece k q 0 t = T.clip q := by
+  rw [piece,iter_zero,one_mul]
+
+theorem piece_int (k q n : ℕ) (t : ℝ) :
+    IntegrableOn (fun s => T.drive k s * T.piece k q n s) (Set.Ico 0 t) := by
+  simp only [piece,← mul_assoc]
+  exact ((T.bounded k).integrable 0 t n).mul_const _
+
+theorem piece_next (k q n : ℕ) (t : ℝ) :
+    T.piece k q (n+1) t = ∫ s in Set.Ico 0 t, T.drive k s * T.piece k q n s := by
+  simp only [piece,iter,← mul_assoc]
+  rw [integral_mul_const_of_integrable ((T.bounded k).integrable 0 t n)]
+
+theorem piece_support (k q n : ℕ) (t : ℝ) :
+    T.clip (q+n) * T.piece k q n t = T.piece k q n t := by
+  induction n generalizing t with
+  | zero => rw [Nat.add_zero,piece_zero,T.idem]
+  | succ n ih =>
+    rw [piece_next,← integral_const_mul_of_integrable (T.piece_int k q n t)]
+    refine setIntegral_congr_fun measurableSet_Ico fun s _ => ?_
+    have he := congrArg (fun A => A * T.piece k q n s) (T.step (q+n) k s)
+    simpa only [Nat.add_assoc,mul_assoc,ih] using he
+
+theorem piece_stable (h : q+n ≤ k) (h' : q+n ≤ l) (t : ℝ) :
+    T.piece k q n t = T.piece l q n t := by
+  induction n generalizing t with
+  | zero => rw [piece_zero,piece_zero]
+  | succ n ih =>
+    rw [piece_next,piece_next]
+    refine setIntegral_congr_fun measurableSet_Ico fun s _ => ?_
+    rw [ih (by omega) (by omega)]
+    have he := congrArg (fun A => A * T.piece l q n s)
+      ((T.stable (q+n) k s (by omega)).trans (T.stable (q+n) l s (by omega)).symm)
+    simpa only [mul_assoc,T.piece_support] using he
+
+#print axioms piece_support
+#print axioms piece_stable
+
+end Tower
+end Boson
+end QuantumLearning.Stationary

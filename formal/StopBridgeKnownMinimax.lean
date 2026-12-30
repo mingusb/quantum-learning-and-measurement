@@ -1,0 +1,100 @@
+import StopBridgeKnownWorst
+open Filter Metric MeasureTheory Real
+open scoped Topology ComplexConjugate ENNReal
+noncomputable section
+namespace Phase.Certification.Integrated
+
+variable {f g : ℂ → ℂ} {w z : ℂ} {r t a b : ℝ} {m n : ℕ}
+
+open Finset
+variable {X Y I D : Type} [Fintype X] [Fintype Y] [Fintype I] [Fintype D]
+  {a₀ : Y → ℂ} {b₀ : X → Y → ℂ → ℂ} {N : Y → ℕ}
+
+open Matrix UnitaryMemory QuantumLearning.CombFactor
+open scoped Matrix ComplexOrder MatrixOrder Matrix.Norms.L2Operator Kronecker InnerProductSpace
+variable [DecidableEq D] {H : Y → Mat (Slots n D)} {A : X → D → ℕ}
+
+
+namespace Cuts
+
+variable {B C E : Type} [Fintype B] [Fintype C] [Fintype E]
+  [DecidableEq B] [DecidableEq C] [DecidableEq E]
+  {q : X → ℝ} {v : X → Col D} {u : Col D} {W : Matrix (D × E) B ℂ}
+  {c S R k ε η : ℝ}
+open Transcript
+variable {Z : Y → Type} [∀ y, Fintype (Z y)]
+  {cap : ℕ} {F : Flow D B Y} {α : ℝ} {T : Y → ℝ}
+variable {L : Run D Y} {G : ∀ y, Run D (Z y)}
+open Sampling
+variable {fresh : Bool} {s : ℝ} {J : Mat (D × D)} {P : Mat B}
+  {A : Matrix C B ℂ} {M : I → Matrix C B ℂ} {L' : I → Type}
+  [∀ i, Fintype (L' i)] [∀ i, DecidableEq (L' i)]
+
+variable {R₁ R₂ : Reply D B n} {p : ℝ} {a : Col C}
+  {K : Fin n → Mat (D × D)}
+  {V : ∀ i, Matrix (L' i) B ℂ} {G' : ∀ i, Reply D (L' i) n}
+
+
+
+
+namespace Sequential
+variable {f : ℕ → Ledger} {H : Type} {P₀ C₀ : Mat (D × D) → ℝ} {A' : Mat (D × D) → Prop}
+
+namespace Loop
+variable {M : Loop D H} {root h : H} {x : (M.choice h).X}
+  {y : (M.record h x).X} {P : M.State h} {cuts : List ℕ} {b k L : ℕ} {Q : ℝ}
+
+open Phase.Certification.Finite
+variable {T₁ V₁ : Mat D} {T₂ : Mat B} {K₁ : Fin n → Mat (D × D)}
+
+namespace Known
+variable {T V W : Mat D} {A B : Mat (D × D) → Prop} {l : Limit} {perfect : Bool}
+
+open Build
+variable {w₀ : Option ℕ}
+
+variable {M : Set ℝ}
+
+variable {U : Test T H} {R₀ : ℝ≥0∞}
+
+namespace Minimax
+
+variable {R : (Mat (D × D) → ℝ) → Prop} {P : Mat (D × D) → ℝ}
+
+
+def products (T : Mat D) (n : ℕ) (P : Mat (D × D) → ℝ) :=
+  ∃ F : Bool → Mat (Slots n D), JointTester F ∧ law F T true = 1 ∧
+    ∀ J, P J = rp (F true) (copies n J)
+
+theorem joint_bounded (ha : Physical A) : Bounded A (products T n) := by
+  rintro P ⟨F,hF,_,hP⟩ J hJ
+  have hj := ha J hJ
+  have hp : (copies n J).PosSemidef := tensor_psd _ fun _ => hj.1
+  rw [hP]
+  refine ⟨rp_nonneg (hF.positive _) hp,?_⟩
+  have h := congrArg Complex.re (hF.normalized (fun _ => J) (fun _ => hj))
+  rw [Fintype.sum_bool,Matrix.add_mul,trace_add,Complex.add_re,Complex.one_re] at h
+  change rp (F true) (copies n J) + rp (F false) (copies n J) = 1 at h
+  linarith only [h,rp_nonneg (hF.positive false) hp]
+
+theorem joint_feasible (T : Mat D) (A : Mat (D × D) → Prop) (n : ℕ) :
+    risk T A n = feasible A (products T n) := by
+  refine Set.Subset.antisymm ?_ ?_
+  · rintro η ⟨F,hF,he,h⟩
+    exact ⟨_,⟨F,hF,he,fun _ => rfl⟩,h⟩
+  rintro η ⟨P,⟨F,hF,he,hP⟩,h⟩
+  exact ⟨F,hF,he,fun J hj => (hP J).symm.trans_le (h _ hj)⟩
+
+theorem product_infimum (hp : Physical A) (ha : ∃ J, A J) (T : Mat D) (n : ℕ) :
+    sInf (risk T A n) = sInf (worst A (products T n)) := by
+  rw [joint_feasible]
+  exact equality ha (joint_bounded hp)
+
+#print axioms joint_bounded
+#print axioms product_infimum
+end Minimax
+end Known
+end Loop
+end Sequential
+end Cuts
+end Phase.Certification.Integrated

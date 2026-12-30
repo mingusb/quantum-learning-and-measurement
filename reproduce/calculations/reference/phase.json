@@ -1,0 +1,7 @@
+{
+  "direct_constructions": 666,
+  "largest_unitary_residual": 1.1486558310621193e-15,
+  "largest_relative_information_error": 1.822009210172837e-11,
+  "random_schedules": 6144,
+  "depth_checks": 30208
+}

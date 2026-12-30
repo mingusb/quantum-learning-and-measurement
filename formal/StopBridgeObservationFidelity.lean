@@ -1,0 +1,59 @@
+import StopBridgeObservationLaw
+open Filter Metric MeasureTheory Real
+open scoped Topology ComplexConjugate ENNReal
+noncomputable section
+namespace Phase.Certification.Integrated
+
+variable {f g : ℂ → ℂ} {w z : ℂ} {r t a b : ℝ} {m n : ℕ}
+
+open Finset
+variable {X Y I D : Type} [Fintype X] [Fintype Y] [Fintype I] [Fintype D]
+  {a₀ : Y → ℂ} {b₀ : X → Y → ℂ → ℂ} {N : Y → ℕ}
+
+open Matrix UnitaryMemory
+open QuantumLearning.CombFactor hiding Register
+open scoped Matrix ComplexOrder MatrixOrder Matrix.Norms.L2Operator Kronecker InnerProductSpace
+variable [DecidableEq D] {H : Y → Mat (Slots n D)} {A : X → D → ℕ}
+
+
+
+open QuantumLearning.Reset.Reuse
+
+namespace Observations
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+  {r₀ : ℕ} {M : Mat (Slots n D)} {E : Ω → Mat (Slots n D)}
+  {V U : Mat D} {J : Mat (Slots n D)}
+
+def compared (P Q ν : Measure Ω) :=
+  ∫ y, √((P.rnDeriv ν y).toReal) * √((Q.rnDeriv ν y).toReal) ∂ν
+
+def fidelity (P Q : Measure Ω) := compared P Q (P + Q)
+
+theorem dominated {P Q : Measure Ω} [IsFiniteMeasure P] [IsFiniteMeasure Q]
+    [SigmaFinite μ] (hp : P ≪ μ) (hq : Q ≪ μ) : fidelity P Q = compared P Q μ := by
+  have h₀ := Measure.AbsolutelyContinuous.add_left_iff.mpr ⟨hp,hq⟩
+  have h₁ := Measure.rnDeriv_mul_rnDeriv (κ:=μ)
+    (show P ≪ P + Q from Measure.AbsolutelyContinuous.rfl.add_right _)
+  have h₂ := Measure.rnDeriv_mul_rnDeriv (κ:=μ)
+    (show Q ≪ P + Q from Measure.AbsolutelyContinuous.rfl.add_right' _)
+  rw [fidelity,compared,compared,← integral_toReal_rnDeriv_mul h₀]
+  apply integral_congr_ae
+  filter_upwards [h₁,h₂] with y hy hz
+  rw [← hy,← hz,Pi.mul_apply,Pi.mul_apply,ENNReal.toReal_mul,ENNReal.toReal_mul,
+    Real.sqrt_mul ENNReal.toReal_nonneg,Real.sqrt_mul ENNReal.toReal_nonneg]
+  rw [mul_mul_mul_comm,Real.mul_self_sqrt ENNReal.toReal_nonneg,mul_comm]
+
+theorem density_formula {P Q : Measure Ω} [IsFiniteMeasure P] [IsFiniteMeasure Q]
+    [SigmaFinite μ] {f g : Ω → ℝ} (hp : P ≪ μ) (hq : Q ≪ μ)
+    (hf : (fun y => (P.rnDeriv μ y).toReal) =ᵐ[μ] f)
+    (hg : (fun y => (Q.rnDeriv μ y).toReal) =ᵐ[μ] g) :
+    fidelity P Q = ∫ y, √(f y) * √(g y) ∂μ := by
+  rw [dominated hp hq,compared]
+  apply integral_congr_ae
+  filter_upwards [hf,hg] with y hy hz
+  exact congrArg₂ (· * ·) (congrArg Real.sqrt hy) (congrArg Real.sqrt hz)
+
+#print axioms dominated
+#print axioms density_formula
+end Observations
+end Phase.Certification.Integrated

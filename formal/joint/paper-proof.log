@@ -1,0 +1,238 @@
+PaperProof.S1 joins 21 proof terms
+PaperProof.S2 joins 30 proof terms
+PaperProof.S3 joins 29 proof terms
+PaperProof.S4 joins 13 proof terms
+PaperProof.S5 joins 22 proof terms
+PaperProof.S6 joins 146 proof terms
+data declaration QuantumLearning.Several.Fisher.experiment
+PaperProof.S7 joins 275 proof terms
+PaperProof.S8 joins 184 proof terms
+PaperProof.S9 joins 94 proof terms
+PaperProof.S10 joins 148 proof terms
+PaperProof.S11 joins 144 proof terms
+data declaration QuantumLearning.ProcessReading.slab
+data declaration QuantumLearning.ProcessReading.test
+PaperProof.S12 joins 603 proof terms
+PaperProof.S13 joins 187 proof terms
+PaperProof.S14 joins 42 proof terms
+data declaration QuantumLearning.Several.response
+data declaration QuantumLearning.Several.sample
+PaperProof.S15 joins 56 proof terms
+PaperProof.S16 joins 102 proof terms
+PaperProof.S17 joins 41 proof terms
+PaperProof.S18 joins 290 proof terms
+PaperProof.S19 joins 209 proof terms
+PaperProof.S20 joins 28 proof terms
+PaperProof.S21 joins 31 proof terms
+PaperProof.S22 joins 175 proof terms
+data declaration Phase.MemorySchedule.Capacity.decoder
+data declaration Phase.MemorySchedule.Capacity.encoder
+data declaration Phase.MemorySchedule.Capacity.fold
+PaperProof.S23 joins 188 proof terms
+PaperProof.S24 joins 50 proof terms
+PaperProof.S25 joins 11 proof terms
+data declaration QuantumLearning.Reset.Output.ChannelCase.value
+data declaration QuantumLearning.Reset.Output.Raw.ofMeasure
+data declaration QuantumLearning.Reset.Output.StateCase.value
+PaperProof.S26 joins 382 proof terms
+data declaration QuantumLearning.Reset.Output.ChannelCase.value
+data declaration QuantumLearning.Reset.Output.Raw.ofMeasure
+data declaration QuantumLearning.Reset.Output.StateCase.value
+PaperProof.S27 joins 376 proof terms
+PaperProof.S28 joins 79 proof terms
+PaperProof.S29 joins 94 proof terms
+PaperProof.S30 joins 33 proof terms
+PaperProof.S31 joins 11 proof terms
+PaperProof.S32 joins 22 proof terms
+data declaration QuantumLearning.Reset.CosinePrior.tester
+PaperProof.S33 joins 93 proof terms
+PaperProof.S34 joins 88 proof terms
+PaperProof.S35 joins 16 proof terms
+PaperProof.S36 joins 58 proof terms
+data declaration QuantumLearning.Control.Cq.Subsequence.Half.limit
+PaperProof.S37 joins 81 proof terms
+PaperProof.S38 joins 68 proof terms
+data declaration QuantumLearning.Stationary.Wick.Readout.Tuning.fixed
+PaperProof.S39 joins 198 proof terms
+PaperProof.S40 joins 148 proof terms
+PaperProof.S41 joins 106 proof terms
+PaperProof.S42 joins 63 proof terms
+PaperProof.S43 joins 237 proof terms
+PaperProof.S44 joins 18 proof terms
+PaperProof.S45 joins 20 proof terms
+PaperProof.S46 joins 27 proof terms
+PaperProof.S47 joins 10 proof terms
+PaperProof.S48 joins 21 proof terms
+PaperProof.S49 joins 19 proof terms
+PaperProof.S50 joins 27 proof terms
+PaperProof.S51 joins 36 proof terms
+PaperProof.S52 joins 62 proof terms
+PaperProof.S53 joins 80 proof terms
+PaperProof.S54 joins 17 proof terms
+PaperProof.S55 joins 95 proof terms
+data declaration Phase.MemorySchedule.Ledger.extend
+PaperProof.Text001 joins 100 proof terms
+PaperProof.Text002 joins 100 proof terms
+PaperProof.Text003 joins 100 proof terms
+data declaration QuantumLearning.Block.Coordinates.canonical
+data declaration QuantumLearning.Control.Bath.averaged
+PaperProof.Text004 joins 100 proof terms
+PaperProof.Text005 joins 100 proof terms
+data declaration QuantumLearning.GatePair.Tree.Routes.join
+PaperProof.Text006 joins 100 proof terms
+data declaration QuantumLearning.ProductTest.spectrum
+PaperProof.Text007 joins 100 proof terms
+PaperProof.Text008 joins 100 proof terms
+PaperProof.Text009 joins 100 proof terms
+data declaration QuantumLearning.ResetInventory.canonical
+PaperProof.Text010 joins 100 proof terms
+PaperProof.Text011 joins 100 proof terms
+PaperProof.Text012 joins 100 proof terms
+PaperProof.Text013 joins 100 proof terms
+PaperProof.Text014 joins 100 proof terms
+PaperProof.Text015 joins 9 proof terms
+PaperProof.Library001 joins 100 proof terms
+PaperProof.Library002 joins 100 proof terms
+PaperProof.Library003 joins 100 proof terms
+PaperProof.Library004 joins 100 proof terms
+PaperProof.Library005 joins 100 proof terms
+PaperProof.Library006 joins 100 proof terms
+PaperProof.Library007 joins 100 proof terms
+PaperProof.Library008 joins 100 proof terms
+PaperProof.Library009 joins 100 proof terms
+PaperProof.Library010 joins 100 proof terms
+PaperProof.Library011 joins 100 proof terms
+PaperProof.Library012 joins 100 proof terms
+PaperProof.Library013 joins 100 proof terms
+PaperProof.Library014 joins 100 proof terms
+data declaration Phase.MemorySchedule.Ledger.initial
+PaperProof.Library015 joins 100 proof terms
+data declaration Phase.MemorySchedule.Snapshot.wave
+PaperProof.Library016 joins 100 proof terms
+PaperProof.Library017 joins 100 proof terms
+PaperProof.Library018 joins 100 proof terms
+data declaration Phase.R
+PaperProof.Library019 joins 100 proof terms
+data declaration Phase.S
+PaperProof.Library020 joins 100 proof terms
+PaperProof.Library021 joins 100 proof terms
+PaperProof.Library022 joins 100 proof terms
+PaperProof.Library023 joins 100 proof terms
+PaperProof.Library024 joins 100 proof terms
+PaperProof.Library025 joins 100 proof terms
+PaperProof.Library026 joins 100 proof terms
+data declaration Phase.absContrast
+data declaration Phase.bitEffects
+data declaration Phase.bitInformation
+data declaration Phase.blend
+data declaration Phase.cubicSDP
+data declaration Phase.mid
+data declaration Phase.parityBlock
+PaperProof.Library027 joins 100 proof terms
+data declaration Phase.rScore
+data declaration Phase.retained
+data declaration Phase.sScore
+data declaration Phase.scaledLoss
+data declaration Phase.weaken
+PaperProof.Library028 joins 100 proof terms
+PaperProof.Library029 joins 100 proof terms
+PaperProof.Library030 joins 100 proof terms
+data declaration QuantumLearning.Block.Split.model
+data declaration QuantumLearning.Block.Split.ofIsometry
+PaperProof.Library031 joins 100 proof terms
+PaperProof.Library032 joins 100 proof terms
+PaperProof.Library033 joins 100 proof terms
+PaperProof.Library034 joins 100 proof terms
+PaperProof.Library035 joins 100 proof terms
+PaperProof.Library036 joins 100 proof terms
+data declaration QuantumLearning.Control.Setting.weight
+data declaration QuantumLearning.Control.Spin.Actual.Drive.insert
+data declaration QuantumLearning.Control.Spin.Actual.Drive.system
+data declaration QuantumLearning.Control.Spin.Actual.Laboratory.build
+data declaration QuantumLearning.Control.Spin.Actual.Single.instrument
+PaperProof.Library037 joins 100 proof terms
+PaperProof.Library038 joins 100 proof terms
+PaperProof.Library039 joins 100 proof terms
+PaperProof.Library040 joins 100 proof terms
+PaperProof.Library041 joins 100 proof terms
+data declaration QuantumLearning.GatePair.Window.plan
+data declaration QuantumLearning.GatePair.declare
+PaperProof.Library042 joins 100 proof terms
+PaperProof.Library043 joins 100 proof terms
+PaperProof.Library044 joins 100 proof terms
+PaperProof.Library045 joins 100 proof terms
+PaperProof.Library046 joins 100 proof terms
+PaperProof.Library047 joins 100 proof terms
+PaperProof.Library048 joins 100 proof terms
+PaperProof.Library049 joins 100 proof terms
+PaperProof.Library050 joins 100 proof terms
+PaperProof.Library051 joins 100 proof terms
+PaperProof.Library052 joins 100 proof terms
+PaperProof.Library053 joins 100 proof terms
+PaperProof.Library054 joins 100 proof terms
+PaperProof.Library055 joins 100 proof terms
+PaperProof.Library056 joins 100 proof terms
+PaperProof.Library057 joins 100 proof terms
+PaperProof.Library058 joins 100 proof terms
+PaperProof.Library059 joins 100 proof terms
+PaperProof.Library060 joins 100 proof terms
+PaperProof.Library061 joins 100 proof terms
+PaperProof.Library062 joins 100 proof terms
+data declaration QuantumLearning.Reset.FinitePorts.Independent.localLaw
+data declaration QuantumLearning.Reset.FinitePorts.Packing.chain
+data declaration QuantumLearning.Reset.FinitePorts.carryMap
+PaperProof.Library063 joins 100 proof terms
+data declaration QuantumLearning.Reset.FinitePorts.evaluate
+data declaration QuantumLearning.Reset.FinitePorts.indexMap
+data declaration QuantumLearning.Reset.FinitePorts.measurePacked
+data declaration QuantumLearning.Reset.FinitePorts.packCarry
+data declaration QuantumLearning.Reset.FinitePorts.packIndex
+data declaration QuantumLearning.Reset.FinitePorts.packPad
+PaperProof.Library064 joins 100 proof terms
+PaperProof.Library065 joins 100 proof terms
+PaperProof.Library066 joins 100 proof terms
+PaperProof.Library067 joins 100 proof terms
+PaperProof.Library068 joins 100 proof terms
+PaperProof.Library069 joins 100 proof terms
+data declaration QuantumLearning.Reset.Testing.State.insert
+PaperProof.Library070 joins 100 proof terms
+data declaration QuantumLearning.ResetInventory.ofGrid
+PaperProof.Library071 joins 100 proof terms
+data declaration QuantumLearning.Stationary.Boson.Sector.ground
+data declaration QuantumLearning.Stationary.Boson.Sector.higher
+data declaration QuantumLearning.Stationary.Boson.enlarged
+PaperProof.Library072 joins 100 proof terms
+data declaration QuantumLearning.Stationary.Boson.spectral
+PaperProof.Library073 joins 100 proof terms
+PaperProof.Library074 joins 100 proof terms
+PaperProof.Library075 joins 100 proof terms
+PaperProof.Library076 joins 100 proof terms
+PaperProof.Library077 joins 100 proof terms
+data declaration QuantumLearning.Stationary.Wick.During.Bundle.combinedRead
+data declaration QuantumLearning.Stationary.Wick.During.Hold.advance
+data declaration QuantumLearning.Stationary.Wick.During.Hold.push
+data declaration QuantumLearning.Stationary.Wick.During.Witness.combine
+PaperProof.Library078 joins 100 proof terms
+PaperProof.Library079 joins 100 proof terms
+PaperProof.Library080 joins 100 proof terms
+PaperProof.Library081 joins 100 proof terms
+PaperProof.Library082 joins 100 proof terms
+PaperProof.Library083 joins 100 proof terms
+PaperProof.Library084 joins 100 proof terms
+PaperProof.Library085 joins 100 proof terms
+PaperProof.Library086 joins 100 proof terms
+PaperProof.Library087 joins 100 proof terms
+PaperProof.Library088 joins 100 proof terms
+PaperProof.Library089 joins 100 proof terms
+PaperProof.Library090 joins 100 proof terms
+PaperProof.Library091 joins 100 proof terms
+PaperProof.Library092 joins 100 proof terms
+PaperProof.Library093 joins 100 proof terms
+PaperProof.Library094 joins 77 proof terms
+PaperProof.Numbered joins 55 proof terms
+PaperProof.Manuscript joins 16 proof terms
+PaperProof.All joins 95 proof terms
+'PaperProof.Numbered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperProof.Manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperProof.All' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PaperProof

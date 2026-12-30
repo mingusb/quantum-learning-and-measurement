@@ -1,0 +1,64 @@
+import LearnBridgeSeqDetector
+import LearnBridgeSeqMixtures
+import LearnBridgeSeqFixed
+import LearnBridgeFeedbackLaw
+
+/-!
+# One subsequence works for every fixed feedback instrument tree
+-/
+
+open MeasureTheory Filter Finset
+open scoped Topology ENNReal ComplexConjugate
+noncomputable section
+namespace QuantumLearning.Control
+namespace Subsequence
+open Calibration.Subsequence Mesh
+open scoped Classical
+universe u
+variable {T a : ℝ} {p q : ℕ} {X : Type*} {M : X → Device.{u} a} {z : ℕ → X}
+
+open Stationary.Boson (divisor shrink shrink_small shrink_cancel)
+open Stationary.Boson.Dilation (Cell Register store recover)
+open Probe Setting Readout Volterra Joint Feedback
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {l b t r c : ℝ}
+variable {v : ∀ x, Joint (M x).E H}
+
+open ProbabilityTheory
+variable {Ω : Type} [MeasurableSpace Ω] {μ : X → Measure Ω}
+
+theorem Moments.tree [FiniteDimensional ℂ H] (hm : Moments T M z)
+    (ha : 0 < a) (ht : 0 ≤ T) (h : Tree M T l v μ) (hl : 0 ≤ l)
+    (hp : Tracked M l v) (hv : ∀ x, ‖v x‖^2 ≤ c) : Variation z μ := by
+  induction h generalizing c with
+  | endAt hr v S D =>
+    refine local_event _ D (c := c) ?_ ((hp.advance S hl hr).fixed hm ha ht)
+    intro x
+    rw [outgoing_norm _ _ hr]
+    exact hv x
+  | @branch H G _ _ _ _ _ _ _ _ l b hb hr v S Y _ ν _ I K tail ih =>
+    have hh (x y) :
+        ‖send (I.stack y) (outgoing (M x).bath S l b (v x))‖^2 ≤ I.weight y * c := by
+      refine (I.le_weight _ y).trans ?_
+      rw [outgoing_norm _ _ hb]
+      exact mul_le_mul_of_nonneg_left (hv x) (sum_nonneg fun _ _ => sq_nonneg _)
+    refine Variation.mixture K (Tree.branch hb hr v S I K tail).finite
+      (fun x y => (tail y).finite x)
+      (fun y => ih y (hl.trans hb) ((hp.advance S hl hb).push (I.stack y)) (fun x => hh x y))
+      (I.weight_integrable.mul_const c) fun x y => ?_
+    rw [Measure.real,(tail y).mass,ENNReal.toReal_ofReal (sq_nonneg _)]
+    exact hh x y
+
+theorem Moments.observed (hm : Moments T M z) (ha : 0 < a) (ht : 0 ≤ T)
+    (h : Feedback.Observed T M μ) : Variation z μ := by
+  obtain ⟨H,nH,iH,cH,fH,u,hu,h⟩ := h
+  refine hm.tree ha ht h le_rfl (Tracked.start hu) (c := 1) (fun x => ?_)
+  rw [atom_norm,Bath.unit,hu,one_mul,one_pow]
+
+#print axioms Moments.tree
+#print axioms Moments.observed
+
+end Subsequence
+end QuantumLearning.Control

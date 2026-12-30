@@ -1,0 +1,14 @@
+{
+  "relative_max_raw_ceil": 0.0009289779301199676,
+  "relative_max_centered_ceil": 2.242662407776224e-05,
+  "relative_change_Jacobi": 0.0017284555466761872,
+  "max_per_panel": 0.991,
+  "normalized_pointwise_error": 0.0001,
+  "guaranteed_ratio": 4.331838922519193,
+  "conservative_radii": {
+    "1": 0.002268379650737503,
+    "2": 0.0012696404205300483,
+    "3": 0.0006585105439102136,
+    "4": 0.00022104708733420336
+  }
+}

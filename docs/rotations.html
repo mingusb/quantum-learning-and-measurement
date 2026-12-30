@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Can a circuit repair mistakes elsewhere in the list? · Brian Mingus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#173536;font:16px/1.5 system-ui,sans-serif}a{color:#006861;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #bac8c6;border-radius:6px;background:white;padding:8px 12px}button,summary,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#e0efea}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db8052;outline-offset:3px}.in{max-width:1350px;margin:0 auto;padding:0 4.5%}.eyebrow{font:650 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#935021}header{padding:35px 0 28px;border-bottom:1px solid #c6d2cd}header .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2{font-weight:400;font-family:Georgia,serif;line-height:1.05;letter-spacing:-.028em;margin:.42em 0}h1{max-width:24ch;font-size:clamp(2.1rem,4.8vw,4.15rem)}h2{font-size:clamp(1.65rem,2.8vw,2.18rem)}.in{max-width:1160px}.lead,p.prose{font:1.26rem/1.55 Georgia,serif;max-width:73ch;margin-top:.6em}.lead{font-size:clamp(1.24rem,2.1vw,1.52rem)}.pane{padding:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:23px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px}button,input,select{max-width:100%}.small,small,footer{font-size:.92rem;color:#496361}label{font-weight:620}h3{font:500 1.4rem/1.2 Georgia,serif;margin:0 0 .45em}.value{font:500 clamp(1.8rem,3.4vw,2.6rem)/1.2 Georgia,serif;font-variant-numeric:tabular-nums;margin-bottom:.25em}.seq{color:#993d16}.gen{color:#00645d}b{font-weight:650}
+
+section{border-bottom:1px solid #c6d2cd;padding:18px 0 26px;min-width:0}
+.eq{font:clamp(1.06rem,2.3vw,1.36rem)/1.45 Georgia,serif;font-variant-numeric:tabular-nums;background:#eeeee4;padding:12px 20px;margin:14px 0;overflow-wrap:break-word}
+input[type=range]{margin:16px 0 4px;width:100%;padding:0;accent-color:#006861}
+#count{width:9.4em}.caption{max-width:89ch;color:#335858;font-size:1rem}
+#chart{display:block;width:100%;height:auto;min-width:0}#figure{position:relative;padding-bottom:10px}
+#figure .line{height:1.5em}footer{padding:25px 0 60px}footer a,section p a{overflow-wrap:anywhere}
+#example{margin:.8em 0 0;font-weight:550} .metrics{border-top:1px solid #c6d2cd}
+details{margin-top:18px;border-top:1px solid #ccd5cf;padding:12px 0 0}
+summary{color:#006861;font-weight:650}ul{padding-left:1.2em}li{margin:.55em 0}
+@media(max-width:610px){.pane{grid-template-columns:100%;gap:20px}.lead,p.prose{font-size:1.15rem}.in{padding:0 5%}button{font-size:.94rem;padding:6px 8px}.controls{gap:8px}.value{font-size:1.75rem}}
+@media print{button,input,header .top,.controls{display:none}body{background:white}.pane,#figure,section{break-inside:avoid}}
+</style></head>
+<body><div class="in"><header><div class="top"><span class="eyebrow">Brian Mingus &nbsp; / &nbsp; A question about Theorem S12</span><a href="index.html#S12">Theorem S12</a></div>
+<h1>Can I use the rest of the list to correct a mistake?</h1>
+<p class="lead">I give you a million devices. Each performs one of four rotations of a three-level system. I choose the rotations independently and uniformly at random. You can use each device twice. I’ll accept your answer if you miss at most 100.</p>
+<p class="prose">You can keep as much quantum memory as you want. You can even use all the other devices between your two calls to the first one. How often can you pass?</p>
+</header>
+<section><h2>Change the length of the list</h2>
+<p class="caption">Each call has an independent chance of at most five in a million of applying a replacement channel. I allow different replacements and rates for each rotation and for the first and second calls. Each device follows the same rule.</p>
+<div class="controls"><label for="count">Devices</label><input inputmode="numeric" autocomplete="off" id="count" type="number" min="1" max="10000000" step="1" value="1000000">
+<button data-n="10000">10,000</button><button data-n="100000">100,000</button><button data-n="1000000">1 million</button><button data-n="10000000">10 million</button></div>
+<input type="range" min="0" max="1000" value="500" id="slide" aria-label="List length, logarithmic scale">
+<div id="readings" aria-live="polite" aria-atomic="true">
+<p id="example"></p>
+<div class="pane"><div class="seq"><h3>Any sequential circuit</h3><div class="value" id="seq"></div><div class="small">Upper bound on the probability of passing</div></div>
+<div class="gen"><h3>Product of the general tests</h3><div class="value" id="gen"></div><div class="small">Lower bound on the probability of passing</div></div></div></div>
+
+<div id="figure"><svg id="chart" role="img" aria-label="Bounds on the probability of recovering at least 99.99 percent of a list as its length increases"></svg></div>
+<p class="caption">The lines show guarantees. The two tests differ in what they have to accept as a valid device. The sequential circuit still gives probabilities that sum to one if I insert a device with memory between its two calls. The more general test need only do so when the two inserted channels are independent. Its physical implementation is open.</p>
+<p class="caption" id="specific"></p>
+<details><summary>How to read the numbers</summary>
+<p>Let <i>n</i> be the number of devices and <i>q</i> the integer part of <i>n</i>/10,000. You need at least 99.99% of the list right. You pass with up to <i>q</i> errors and fail with <i>q</i> + 1 or more. The test I construct has failure probability at most 0.246<sup><i>q</i> + 1</sup>. Every sequential circuit has success probability at most 0.895<sup><i>q</i></sup>.</p>
+<p>If <i>n</i> is a multiple of 10,000 the failure bound improves to 0.246<sup><i>q</i></sup>/10. The green line shows the bound valid at every length. The dot and the reading above use the stronger bound when available. I round the displayed upper bounds up. The Lean proofs are <i>all_lengths</i>, <i>full_blocks</i> and <i>million_calls</i> in <i>PaperAuditQuotaRates</i>.</p></details>
+</section>
+<section><h2>Which answers will I check?</h2>
+<p class="prose">Give me the complete list of guesses. Now I check each entry independently with probability 35%. I do not tell the circuit in advance which entries I will check. If it makes <i>K</i> mistakes, I miss them all with probability 0.65<sup><i>K</i></sup>. Try changing the number of mistakes.</p>
+<div class="controls"><label for="errs">Mistakes</label><input id="errs" type="range" min="0" max="500" step="1" value="100" style="width:min(100%,17em)"><b id="nerr"></b></div>
+<p class="eq" aria-live="polite">Chance of missing every mistake &nbsp; <span id="inspect"></span></p>
+<p class="prose">Any list with at most <i>q</i> mistakes passes this inspection with probability at least 0.65<sup><i>q</i></sup>. If I know an upper bound on the chance of passing the inspection, dividing by 0.65<sup><i>q</i></sup> gives me an upper bound on the chance of making at most <i>q</i> mistakes.</p>
+<p class="prose">For each possible guess at a device I form a matrix for its contribution to passing the inspection. I bound all four matrices by a single one. After rescaling, that matrix is itself a permissible two-call device with memory. Substitute one at each position. Your entire circuit has to give total probability one on those devices. That is the step that lets me multiply the bounds without assuming independent answers.</p>
+<p class="eq">Pr(<i>K</i> ≤ <i>q</i>) ≤ E[0.65<sup><i>K</i></sup>] / 0.65<sup><i>q</i></sup> ≤ [1 − 0.35<i>s</i>(1 − <i>p</i>)]<sup><i>n</i></sup> / 0.65<sup><i>q</i></sup></p>
+<p class="prose">Here <i>q</i> is the number of errors I allow, <i>p</i> is the best probability of identifying one rotation in a noiseless sequential circuit, about 0.99984505, and <i>s</i> = (1 − 0.000005)² is a lower bound on the probability of two fault-free calls. The difference between one and <i>p</i> is large enough to matter at this threshold.</p>
+
+<p class="prose">For the other test I run the perfect two-call procedure separately on each device. Any error requires a fault. Now I start at one and multiply by ten for each mistake. On a failed list the score is at least 10<sup><i>q</i> + 1</sup>.</p>
+<p class="eq">Pr(<i>K</i> &gt; <i>q</i>) ≤ E[10<sup><i>K</i></sup>] / 10<sup><i>q</i> + 1</sup> ≤ [1 + 9(1 − <i>s</i>)]<sup><i>n</i></sup> / 10<sup><i>q</i> + 1</sup></p>
+<p class="prose">The first probability tends to zero. So does the second. The first counts successes and the second counts failures.</p></section>
+<section><h2>Read the argument in Lean</h2>
+<ul>
+<li><a href="index.html#D034">One rotation</a> &nbsp; Two uses, four alternatives and the exact sequential optimum.</li>
+<li><a href="index.html#D153">The substitute device</a> &nbsp; A positive matrix that dominates every possible answer after rescaling.</li>
+<li><a href="index.html#D154">The whole circuit</a> &nbsp; Why this still works when the uses of the devices are interleaved.</li>
+<li><a href="index.html#D155">A fixed fault rate</a> &nbsp; The two weighted scores and the bound for any list length.</li>
+<li><a href="index.html#D156">A reserve of calls</a> &nbsp; Which rotations should I try again? See <a href="index.html#D161">the probability of passing the list</a>.</li>
+<li><a href="index.html#D035">The limits</a> &nbsp; Look for <i>every_list</i> and <i>percent</i>. The number of allowed errors is the integer part of <i>n</i>/10,000.</li>
+</ul></section>
+<footer>Brian Mingus · <a href="audit.html">Checking the paper</a> &nbsp; · &nbsp; <a href="index.html#S12">Back to Theorem S12</a></footer>
+</div><script>
+
+'use strict';
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US')
+const W=el("count"), R=el("slide"), G=el("chart")
+let current=1e6
+function upper(base,power,extra=0,places=3){
+ const raw=BigInt(base)**BigInt(power)
+ const shift=Math.max(0,raw.toString().length-3),unit=10n**BigInt(shift)
+ let digits=((raw+unit-1n)/unit).toString()
+ const exponent=digits.length+shift-1-places*power-extra
+ digits=digits.replace(/0+$/,'')
+ if(exponent>=-3){
+  if(exponent<0)return '0.'+'0'.repeat(-1-exponent)+digits
+  if(exponent+1>=digits.length)return digits+'0'.repeat(1+exponent-digits.length)
+  return digits.slice(0,1+exponent)+'.'+digits.slice(1+exponent)
+ }
+ return digits[0]+(digits.length>1?'.'+digits.slice(1):'')+' × 10<sup>−'+Math.abs(exponent)+'</sup>'
+}
+function inspect(k){
+ const field=el('errs')
+ k=Math.max(0,Math.min(500,Math.round(k)||0))
+ field.value=k
+ el('inspect').innerHTML='≤ '+upper(65,k,0,2)
+ el('nerr').textContent=fmt(k)+' '+(k===1?'mistake':'mistakes')
+}
+function lineTag(tag,props,body=''){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ Object.entries(props).forEach(([k,v])=>e.setAttribute(k,v))
+ if(body)e.textContent=body
+ G.append(e)
+}
+function graph(n){
+ G.replaceChildren()
+ const width=Math.max(254,Math.round(G.getBoundingClientRect().width)),height=width<470?233:281
+ const left=43,top=24,right=width-22,bottom=height-44
+ const x=v=>left+Math.log10(1+v/10000)/Math.log10(1001)*(right-left)
+ const y=r=>bottom-r*(bottom-top)
+ G.setAttribute('viewBox','0 0 '+width+' '+height)
+ const label=(x,y,t,a='middle',fill='#45605f')=>lineTag('text',{x,y,fill,'text-anchor':a,'font-family':'system-ui','font-size':width<410?11:13},t)
+
+ for(let k=0;k<=4;k++){
+  const b=y(k/4)
+  lineTag('line',{x1:left,x2:right,y1:b,y2:b,stroke:'#dce0d8'})
+  label(left-6,b+4,25*k+'%','end')
+ }
+ for(let v of (width<450?[1,10000,100000,1000000,10000000]:[1,10000,50000,100000,500000,1000000,5000000,10000000])){
+  if(width<620&&[50000,500000,5000000].includes(v))continue
+  label(x(v),bottom+18,v<1e3?'1':v<1e6?v/1000+'k':v/1e6+'m')
+ }
+ label((left+right)/2,height-2,'Devices')
+ const Q=Math.floor(n/10000)
+ lineTag('line',{x1:x(n),x2:x(n),y1:top-6,y2:bottom,stroke:'#435a5a','stroke-dasharray':'3,3'})
+ for(const [mode,color] of [[0,'#993d16'],[1,'#00645d']]){
+  const val=i=>mode?1-0.246**(i+1):0.895**i;
+  let path='M'+left+' '+y(val(0))
+  for(let k=1;k<=1000;k++)path+='H'+x(k*10000).toFixed(3)+'V'+y(val(k)).toFixed(3)
+  lineTag('path',{d:path,stroke:color,fill:'none','stroke-width':2.4,'stroke-linejoin':'round'})
+  lineTag('circle',{cx:x(n),cy:y(mode&&n%10000===0?1-.246**Q/10:val(Q)),r:5,fill:color,stroke:'#faf9f4','stroke-width':1.5})
+ }
+}
+
+function apply(n,source){
+ current=n=Math.max(1,Math.min(1e7,Math.round(n)||1))
+ if(source!=='edit')W.value=n
+ if(source!=='slide')R.value=Math.round(1000*Math.log(1+n/1e4)/Math.log(1001))
+ R.setAttribute('aria-valuetext',fmt(n)+' devices')
+ const q=Math.floor(n/10000)
+ el("example").textContent=fmt(n)+' '+(n===1?'device':'devices')+'   ·   '+fmt(2*n)+' calls   ·   '+fmt(q)+' '+(q===1?'error':'errors')+' allowed'
+ el('seq').innerHTML='≤ '+upper(895,q)
+ el('gen').innerHTML='≥ 1 − '+(n%10000===0?upper(246,q,1):upper(246,q+1))
+ el("specific").textContent=(.895**q >= 1-(n%10000===0 ? .246**q/10 : .246**(q+1)))?'At this length the bounds still overlap. They do not settle which test is better.':'At this length even the lower bound for the general test exceeds the upper bound for any sequential circuit.'
+ graph(n)
+}
+W.oninput=()=>{if(W.checkValidity()&&W.value)apply(+W.value,'edit')}
+W.onchange=()=>apply(W.value?+W.value:current)
+R.oninput=()=>apply(1e4*(Math.pow(1001,+R.value/1000)-1),'slide')
+for(const b of document.querySelectorAll('button[data-n]'))b.onclick=()=>apply(+b.dataset.n)
+window.addEventListener('resize',()=>graph(current))
+el("errs").oninput=()=>inspect(el("errs").value)
+inspect(100)
+apply(current)
+</script></body></html>
+

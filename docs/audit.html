@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checking the paper · Brian Mingus</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#122e38;background:#f5f7f4;line-height:1.6}
+*{box-sizing:border-box}body{margin:0}header{background:#081e2c;color:white;padding:1.4rem 6%}header div,main,footer{max-width:930px;margin:auto}
+nav,.figs{display:flex;gap:.6em 1.5em;flex-wrap:wrap}
+a{color:#00675e;text-underline-offset:.18em}a:hover{color:#963309}
+header a{color:#a6e8db}header a:hover{color:#fff}
+header p{margin:0 0 .7rem;color:#86e2d8;text-transform:uppercase;font-size:.78em;letter-spacing:.1em;font-weight:650}
+main,footer{padding:1rem 5%}h1,h2{font-family:Georgia,serif;line-height:1.15;font-weight:500}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.35em 0}h2{font-size:1.95em;margin:.2em 0 .6em}
+section{padding:1.4rem 0;border-top:1px solid #c7d4cd}section p{max-width:70ch}
+p{margin:0 0 1em}.figs{margin:1em 0 1.6em}.figs div{flex:1 0 126px}.figs b{display:block;font:normal 2.1rem Georgia,serif;color:#00675e}
+code{font-size:.94em;overflow-wrap:anywhere}pre{padding:1em;background:#0a2c38;color:white;white-space:pre-wrap;border-radius:.25rem;overflow:auto}
+li{margin:.35rem 0}footer{padding-bottom:2.4em;font-size:.89em}
+</style></head><body>
+<header><div><p>Brian Mingus &nbsp; · &nbsp; v1</p>
+<nav><a href="article.pdf">Article</a><a href="supplement.pdf">Supplement</a><a href="index.html">Proof guide</a><a href="library.html">Lean library</a><a href="https://github.com/mingusb/quantum-learning-and-measurement">Repository</a></nav>
+</div></header>
+<main><h1>Checking the paper</h1>
+<p><i>Universal resource laws for quantum learning and measurement</i></p>
+<div class="figs"><div><b>55</b>numbered results</div><div><b>15,434</b>distinct declarations</div><div><b>5,210</b>Lean modules</div><div><b>418,193</b>lines of Lean</div></div>
+<section><h2>Which statements hold together?</h2>
+<p>I grouped the results by numbered statement in the supplement, added the remaining statements cited in the text and finally added the rest of the library. The joint proof is a conjunction. Each proposition keeps its hypotheses.</p>
+<p><a href="rotations.html">Can I use the rest of the list to correct a mistake?</a> With two calls per rotation, <a href="library.html#PaperAuditRotationEvery">every_list</a> bounds the probability of passing. What if I get a third call on some rotations? <a href="index.html#D156">I set aside 10,000 calls</a> and <a href="index.html#D159">choose which rotations to try again</a>. <a href="index.html#D161">Theorem S12 gives the probability of passing the list.</a></p>
+<p>How much information can I retain? Theorems <a href="index.html#S3">S3</a> and <a href="index.html#S7">S7</a> give at least one ninth for one parameter. For a binary decision I retain at least one fifth of the optimal advantage over a guess. See <a href="library.html#PaperAuditNinePhysical">fixed_ninth</a> for a sequence chosen in advance and <a href="library.html#PaperAuditNineSchedule">scheduled_ninth</a> for the search in <a href="index.html#S8">S8</a>.</p>
+<p>What if I choose my experiment before I know what you want to measure? For two parameters I retain at least 1/18 of the best Fisher information in each direction. I record the random choice of sequence. The proof of <a href="library.html#PaperAuditSeveralUniversal/QuantumLearning.Several.Fisher.universal">universal</a> uses the number of parameters. If you tell me your measurement first, <a href="library.html#PaperAuditSeveralAll/QuantumLearning.Several.Fisher.every_direction">every_direction</a> uses the rank of its Fisher matrix.</p>
+<p>Start with <a href="index.html#S55">the three uses of one phase gate</a>. The proof guide gives the precise statement and the declarations it uses. Select a name to read the proof in the library. You can also <a href="https://github.com/mingusb/quantum-learning-and-measurement/blob/main/formal/joint/PaperProof.lean">read the joint statement</a> or <a href="https://github.com/mingusb/quantum-learning-and-measurement/blob/main/formal/joint/paper-proof.log">inspect the replay log</a>.</p>
+<p>I checked the imported declarations and replayed the joint proof. The only axioms in the final report are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Matching the prose to the formal statements requires reading the hypotheses.</p>
+<p><a href="lean.zip" download="Quantum-Lean-5210.zip">Download the Lean sources and checks</a>. The files include the toolchain, the mathlib revision and the source hashes. For a new installation with Elan and Python 3.11 or later, run these commands in the extracted directory.</p>
+<pre><code>python3 -B verify_all.py --verify-files
+lake update
+lake exe cache get
+lake env python3 -B verify_all.py</code></pre>
+<p>If the modules are already built, run <code>lake env python3 -B verify_all.py --joint-only</code>.</p></section>
+<section><h2>What enters the tidal calculation?</h2>
+<p>I reconstruct the incident field from the ephemeris and the tabulated positions and velocities of 24 moons. The sampling interval is 250 seconds. The <a href="index.html#S48">displacement estimate</a> starts with 401 samples and an assumed transfer into the receiver frame. The trajectories in the separate <a href="index.html#S53">collision calculation</a> start with specified initial conditions.</p>
+<p>For the numerical checks, I use the archived measurement settings and compare five regenerated figures with the article and supplement. The <a href="https://github.com/mingusb/quantum-learning-and-measurement/tree/main/reproduce/calculations">instructions and data</a> include the ordinary run, the ephemeris check and the optional PyTorch calculation of the Kerr trajectories.</p>
+</section>
+<footer>Universal resource laws for quantum learning and measurement<br>Brian Mingus · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 for the paper</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 for Lean and documentation</a></footer>
+</main></body></html>

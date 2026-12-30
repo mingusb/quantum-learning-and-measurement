@@ -1,0 +1,12 @@
+{
+  "cases": 1040,
+  "matrix_entries": 260,
+  "coefficients": 1001,
+  "max_path_error": 3.469446951953614e-18,
+  "max_even": 8.455206652451151e-16,
+  "max_odd": 3.469446951953614e-18,
+  "max_pilot": 3.469446951953614e-18,
+  "max_Q": 8.328627369605906e-17,
+  "allocation_runs": 1280,
+  "allocation_cases": 20
+}

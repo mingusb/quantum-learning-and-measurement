@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect the Lean statements and proofs for Brian Mingus's Universal resource laws for quantum learning and measurement.">
+<title>Lean library · Brian Mingus</title>
+<style>
+:root{--paper:#fbfaf6;--ink:#0d2832;--muted:#45616a;--teal:#00665b;--line:#d6dedb;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;--serif:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,h4,p,pre{margin:0}body{height:100dvh;display:flex;flex-direction:column}a,a:visited{color:var(--teal);text-underline-offset:.18em}a:hover{color:#104349}a,button,input,summary{outline-offset:2px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #da8e33}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:white;border:1px solid #b5c5bf;border-radius:5px;padding:6px 13px;font-size:14px}header{background:#081e2c;color:white;border-bottom:4px solid #17998e;padding:14px clamp(18px,4vw,64px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.eyebrow,header p{font-size:12px;letter-spacing:1.15px;text-transform:uppercase;font-weight:650;color:#276a65}header p{color:#86e2d8;margin-bottom:3px}h1{font:normal clamp(21px,2.1vw,31px)/1.22 var(--serif)}header nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}header a,header a:visited{padding:6px 10px;color:#fff;font-size:14px;border-radius:4px;text-decoration:none}header a:hover{background:#244454;color:white}header a:first-child,header a:first-child:visited{background:#b0f4e8;color:#0b3040;font-weight:650}header a:last-child{border:1px solid #54828b}
+.work{display:grid;grid-template-columns:clamp(320px,29vw,440px) minmax(0,1fr);flex:1;min-height:0}aside{display:flex;flex-direction:column;background:#f1f4ee;border-right:1px solid var(--line);min-height:0}.controls{padding:17px 18px 11px;border-bottom:1px solid #c2d3cd}.controls label{display:block;font-weight:650;margin:0 0 8px;font-size:14px}#q{background:white;border:1px solid #a6bcb6;padding:10px;border-radius:5px;width:100%;font-size:15px}.tally{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:13px;color:var(--muted)}#reset{background:none;text-decoration:underline;border:0;color:var(--teal);padding:3px;font-weight:600}#results{overflow-y:auto;scrollbar-width:thin;flex:1}.result{display:block;width:100%;padding:12px 16px;border-bottom:1px solid var(--line);border-left:4px solid transparent;text-decoration:none;overflow-wrap:anywhere}.result:hover{background:#e4eeea}.result[aria-current=true]{background:white;border-left-color:#087e71}.result b{display:block;color:var(--ink);font:600 14px/1.48 var(--mono)}.result span{color:#476568;font-size:13px}.result .pick{font:13px var(--mono);color:#00685a;display:block;margin-top:4px}
+main{overflow:auto;padding:clamp(20px,3vw,44px) clamp(16px,3.3vw,58px) 90px;scrollbar-gutter:stable;min-width:0}#body{max-width:1050px;margin:auto;overflow-wrap:anywhere}.bar,.links{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.bar{padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:26px;font-size:14px}.links{justify-content:flex-start}.links a,.chip{display:inline-block;font-size:14px;border:1px solid var(--line);border-radius:4px;padding:5px 10px;background:white;text-decoration:none}.links a:hover,.chip:hover{background:#e5f3ef}h2{font:normal clamp(25px,2.5vw,41px)/1.16 var(--serif);letter-spacing:-.45px;margin:8px 0 13px}h3{font-size:19px;font-weight:600;margin:24px 0 10px}h4{font-size:15px;margin:16px 0 4px}.lead{font:20px/1.53 var(--serif);color:#304a50;max-width:68ch;border-left:3px solid #5d9d90;padding-left:15px;margin:19px 0}.small{font-size:14px;color:var(--muted);margin:6px 0 10px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.stat{border-top:2px solid #55a396;padding:8px 0;font-size:14px}.stat b{display:block;font:normal clamp(24px,2.8vw,36px)/1.4 var(--serif)}.rowlink{display:block;background:white;border:1px solid var(--line);border-radius:5px;margin:8px 0;padding:12px 15px;text-decoration:none}.rowlink:hover{border-color:#6b998f;background:#f2fbf5}.rowlink small{display:block;color:var(--muted);font-size:13px;margin-top:4px}.rowlink strong{font-size:16px}details{background:white;border:1px solid var(--line);border-radius:5px;margin:9px 0}summary{padding:10px 14px;font:600 14px/1.5 var(--mono);color:#124c4a}details[open] summary{border-bottom:1px solid var(--line)}.detail{padding:12px 14px}.type{font:15px/1.55 var(--mono);white-space:pre-wrap;color:#142e38}.codebox{border:1px solid #c9d9d6;border-radius:5px;background:#f6f9f9;overflow:auto;max-height:74vh;padding:10px 0}.line{display:grid;grid-template-columns:4.3em 1fr;font:14px/1.64 var(--mono);white-space:pre-wrap;word-break:break-word;border-left:3px solid transparent;padding-right:14px}.gutter{text-decoration:none;text-align:right;padding-right:12px;color:#66808b!important;background:#eaf0ee;margin-right:12px;user-select:none}.line.hit{background:#fff1cc;border-left-color:#e59e3c}.line.comment{color:#4f6f69}.line.keyword{color:#175b84}.hash{font:12px/1.48 var(--mono);color:var(--muted);overflow-wrap:anywhere}.notice{padding:20px;font-size:14px}.section-link{font:600 13px var(--mono);color:#397169}.entry{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){body{height:auto}.work{display:block}.controls{padding:11px 15px 7px}.controls label{margin-bottom:5px}#results{max-height:170px}header nav a,header nav a:visited{font-size:13px;padding:5px 8px}.statgrid{grid-template-columns:1fr 1fr}.statgrid .stat:last-child{grid-column:1/3}.line{font-size:12px;grid-template-columns:3.6em 1fr;line-height:1.63}.gutter{padding-right:8px;margin-right:8px}main{overflow:visible}.bar{margin-bottom:15px}header p{font-size:11px}h2{font-size:26px}.detail{padding:10px}.type{font-size:13px}.lead{font-size:18px}}
+@media print{header,aside,.links,.bar,button{display:none}body,.work,main,.codebox{display:block;height:auto;max-height:none;overflow:visible}main{padding:0}}
+</style></head>
+<body><header><div><p id="edition">Brian Mingus · Lean library</p><h1>Universal resource laws for quantum learning and measurement</h1></div>
+<nav aria-label="Research files"><a href="article.pdf">Article</a><a href="supplement.pdf">Supplement</a><a href="index.html">Proof guide</a><a href="lean.zip" id="download">Download Lean</a></nav></header>
+<div class="work"><aside><div class="controls"><label for="q">Find a module or declaration</label><input id="q" type="search" spellcheck="false" autocomplete="off" placeholder="e.g. first_crossing"><div class="tally"><span id="count" aria-live="polite"></span><button id="reset">Reset</button></div></div><nav id="results" aria-label="Lean modules"></nav></aside>
+<main id="reader" tabindex="-1"><div id="body"><p>Opening the Lean library…</p><noscript>Enable JavaScript for the index or download the Lean archive.</noscript></div></main></div>
+<script type="application/json" id="corpus">__CORPUS__</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const {catalog,summary}=JSON.parse($("corpus").textContent);
+$("corpus").remove();
+const fmt=n=>Number(n).toLocaleString("en-US"), page=$("body"), results=$("results"), input=$("q");
+$("edition").textContent="Brian Mingus  ·  Lean library  ·  "+summary.version+"  ·  "+fmt(summary.modules)+" modules";
+$("download").download=summary.archive;
+const names=Object.keys(catalog);
+const norm=s=>s.normalize("NFKC").toLowerCase();
+const index=names.map(m=>[m,norm(m),catalog[m][0].map(norm)]);
+const link=(m,n="")=>"#"+encodeURIComponent(m)+(n?"/"+encodeURIComponent(n):"");
+const add=(root,tag,text,cls)=>{const node=document.createElement(tag);if(text!==null)node.textContent=text;if(cls)node.className=cls;root.append(node);return node};
+const anchor=(root,url,text,cls)=>{const n=add(root,"a",text,cls);n.href=url;return n};
+const para=(s,c)=>add(page,"p",s,c);
+const small=()=>matchMedia("(max-width:800px)").matches;
+let found=[],limit=0,mod="",dest="",fileURL="",serial=0;
+function renderMore(){
+ if($("more"))$("more").remove();
+ const next=Math.min(found.length,limit+100);
+ for(let i=limit;i<next;i++){
+   const [m,n]=found[i], el=anchor(results,link(m,n),null,"result");
+   el.dataset.module=m;el.setAttribute("aria-current",String(mod===m));
+   add(el,"b",m);if(n)add(el,"span",n,"pick");
+   const num=catalog[m][0].length;
+   add(el,"span",fmt(num)+(num===1?" declaration":" declarations")+"  ·  "+fmt(catalog[m][1])+" lines");
+ }
+ limit=next;
+ if(limit<found.length){
+   const btn=add(results,"button","Show more modules","rowlink");btn.id="more";btn.onclick=renderMore;
+ }
+}
+function filter(){
+ const words=norm(input.value.trim()).split(/\s+/).filter(Boolean);
+ found=[];let hits=0;const modules=[];
+ for(const [m,k,ns] of index){
+  if(words.every(w=>k.includes(w))){modules.push([m,""]);hits+=ns.length;continue}
+  const matches=ns.map((n,i)=>words.every(w=>k.includes(w)||n.includes(w))?i:-1).filter(i=>i>=0);
+  if(matches.length){found.push([m,catalog[m][0][matches[0]]]);hits+=matches.length}
+ }
+ found=modules.concat(found);
+ found.sort((a,b)=>Number(b[0]===mod&&!words.length)-Number(a[0]===mod&&!words.length));
+ $("count").textContent=fmt(found.length)+(found.length===1?" module":" modules")+(words.length?" · "+fmt(hits)+" matches":"");
+ results.replaceChildren();limit=0;results.scrollTop=0;renderMore();
+ if(!found.length)add(results,"p","No matches. Try part of the name or reset the search.","notice");
+}
+function home(){
+ document.title="Lean library · Brian Mingus";
+ para("Formal verification","eyebrow");add(page,"h2","What is in the proof library?");
+ const stats=add(page,"div",null,"statgrid");
+ for(const [k,v] of [["Lean modules",summary.modules],["Distinct declarations",summary.unique],["Lines of Lean",summary.lines]]){
+  const box=add(stats,"div",null,"stat");add(box,"b",fmt(v));add(box,"span",k);
+ }
+ para("Find a statement by name, inspect its hypotheses and read the proof in the file that Lean checked.","lead");
+ para("The proof guide follows the paper. This library also includes the intermediate results. Search by module or declaration name. Each module contains its checked statements, axiom reports, source and imports.");
+ add(page,"h3","Places to start");
+ for(const [m,tail,title,explain] of [
+ ["KerrFiveClocks","reported_days","Return times and horizon crossings","When do the five trajectories in the Kerr example reach their destinations?"],
+ ["ReceiverDecisionSingleField","same_input","Two uses of the same field","The receiver and the moving test particles use the same 401 sampled epochs."],
+ ["GateTetraReaderPanel","physical_list_optimum","Identifying a list of rotations","How well can a sequential circuit read every label?"],
+ ["DustFieldReported","satellite_table","The contribution of each body","Check the table against the supplied values at the source."]]){
+  if(!catalog[m])continue;
+  const entry=catalog[m][0].find(n=>n.endsWith("."+tail));
+  const a=anchor(page,link(m,entry||""),null,"rowlink");
+  add(a,"strong",title);add(a,"small",explain);
+ }
+ add(page,"h3","Checking the archive");
+ para("The "+fmt(summary.reports)+" axiom reports include "+fmt(summary.reports-summary.unique)+" repeated checks. Totals refer to the formal library. Which argument a declaration supports is a separate reading of the manuscript.");
+ para(summary.lean,"small");para("Mathlib · "+summary.library.rev,"hash");
+ const actions=add(page,"div",null,"links");
+ anchor(actions,"index.html","Read the proof guide");
+ const z=anchor(actions,"lean.zip","Download the Lean archive");z.download=summary.archive;
+}
+const decode=async str=>{
+ const bytes=Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+ const unzipped=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+ return JSON.parse(await new Response(unzipped).text());
+};
+function resetView(){
+ $("reader").scrollTop=0;
+ if(small()&&mod)$("reader").scrollIntoView({block:"start"});
+}
+function firstLine(lines,n){
+ const leaf=n.split(".").pop();
+ const i=lines.findIndex(s=>s.match(/(?:theorem|lemma|instance|def|abbrev)\s+([^\s(:{]+)/u)?.[1].split(".").pop()===leaf);
+ return i<0?0:i+1;
+}
+function highlight(num,scroll){
+ const line=num&&$("L"+num);
+ document.querySelectorAll(".hit").forEach(el=>el.classList.remove("hit"));
+ if(!line)return;
+ line.classList.add("hit");
+ const box=$("code");box.scrollTop=Math.max(0,line.offsetTop-box.offsetTop-54);
+ if(scroll)box.scrollIntoView({block:"start"});
+}
+function showSource(item,title){
+ const lines=item.src.split(/\r?\n/);if(lines.at(-1)==="")lines.pop();
+ const row=add(page,"div",null,"entry");const h=add(row,"h3",title);h.id="sourceTitle";
+ fileURL=URL.createObjectURL(new Blob([item.src],{type:"text/plain;charset=utf-8"}));
+ anchor(row,fileURL,"Download .lean","chip").download=title;
+ const box=add(page,"div",null,"codebox");box.id="code";box.tabIndex=0;
+ box.setAttribute("aria-labelledby","sourceTitle");
+ let block=false;let idx=0;
+ for(const text of lines){
+   const i=++idx;
+   if(text.trim().startsWith("/-"))block=true;
+   const k=block||text.trim().startsWith("--")?" comment":/^(theorem|lemma|def|abbrev|private|structure|instance)\b/.test(text)?" keyword":"";
+   const l=add(box,"div",null,"line"+k);l.id="L"+i;
+   const a=anchor(l,link(mod,"L"+i),String(i),"gutter");a.ariaLabel="Line "+i;
+   add(l,"span",text||" ");
+   if(text.includes("-/"))block=false;
+ }
+ para("SHA-256 · "+item.hash,"hash");
+ return lines;
+}
+
+async function draw(){
+ const version=++serial;
+ if(fileURL){URL.revokeObjectURL(fileURL);fileURL=""}
+ const parts=location.hash.slice(1).split("/");
+ try{mod=decodeURIComponent(parts[0]||"");dest=decodeURIComponent(parts[1]||"")}catch{mod="";dest=""}
+ page.replaceChildren();
+ if(mod&&!Object.hasOwn(catalog,mod)){para("The named module does not appear in this release.","notice");mod=""}
+ filter();
+ if(!mod){home();resetView();return}
+ const bar=add(page,"div",null,"bar");
+ anchor(bar,"#","← All modules");
+ const act=add(bar,"div",null,"links");anchor(act,"index.html","Proof guide");
+ const move=i=>found.findIndex(v=>v[0]===mod)+i;
+ for(const [text,i] of [["Previous", -1],["Next",1]]){
+  const k=move(i);if(move(0)>=0&&found[k])anchor(act,link(found[k][0]),text);
+ }
+ document.title=mod+" · Lean library";
+ const [ids,total,block]=catalog[mod];
+ para("Lean 4  /  "+fmt(total)+" lines  /  "+fmt(ids.length)+(ids.length===1?" axiom report":" axiom reports"),"eyebrow");
+ add(page,"h2",mod);
+ let item;
+ try{item=await decode(block)}catch{
+  if(serial!==version)return;
+  para("This browser cannot unpack the source. Download the Lean archive to read the original file.","lead");return;
+ }
+ if(version!==serial)return;
+ const lineMode=/^L[1-9]\d*$/.test(dest),chosen=ids.includes(dest)?dest:"";
+ if(dest&&!chosen&&!lineMode)para("This declaration is not in the module. Its checked statements are listed below.","small");
+ if(item.refs.length){
+   const s=add(page,"div",null,"links");
+   for(const [id,title,n] of item.refs){
+     if(chosen&&!n.includes(chosen))continue;
+     anchor(s,"index.html#"+id,id+" · "+title);
+   }
+ }
+ add(page,"h3","Checked declarations");
+ const decls=[];
+ for(const name of ids){
+   const [type,ax]=item.types[name];
+   const d=add(page,"details");decls.push([name,d]);
+   const heading=add(d,"summary",name);const box=add(d,"div",null,"detail");
+   add(box,"pre",type,"type");
+   add(box,"p","Axioms  ·  "+(ax.join(", ")||"none"),"small");
+   const buttons=add(box,"div",null,"links");
+   anchor(buttons,link(mod,name),"Link to declaration");
+   if(chosen===name||(!dest&&ids.length===1)) d.open=true;
+ }
+ const lines=showSource(item,mod+".lean");
+ for(const [n,d] of decls){
+   const line=firstLine(lines,n);
+   if(line)anchor(d.querySelector(".links"),link(mod,"L"+line),"Source at line "+line);
+ }
+ if(item.deps.length){
+   add(page,"h3","Imports in this library");
+   const box=add(page,"div",null,"links");
+   for(const m of item.deps)anchor(box,link(m),m);
+ }
+ const incoming=names.filter(m=>catalog[m][3]?.includes(mod));
+ if(incoming.length){
+   add(page,"h3","Imported by");
+   const box=add(page,"div",null,"links");
+   for(const m of incoming)anchor(box,link(m),m);
+ }
+ resetView();
+ if(lineMode)highlight(Number(dest.slice(1)),true);
+ if(chosen){
+   const d=decls.find(([n])=>n===chosen)[1];highlight(firstLine(lines,chosen),false);
+   if(d.getBoundingClientRect().top>innerHeight*0.7)d.scrollIntoView({block:"center"});
+ }
+}
+input.oninput=filter;
+input.onkeydown=e=>{
+ if(e.key==="Enter"&&found.length){
+   const [m,n]=found[0],h=link(m,n);
+   if(location.hash===h)draw();else location.hash=h;
+ }
+ if(e.key==="Escape"){input.value="";filter()}
+};
+results.addEventListener("scroll",()=>{if(limit<found.length&&results.scrollHeight-results.scrollTop-results.clientHeight<130)renderMore()});
+$("reset").onclick=()=>{input.value="";if(location.hash)location.hash="";else draw();input.focus()};
+window.addEventListener("hashchange",draw);
+window.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();input.focus();input.select()}});
+draw();
+</script></body></html>
+
